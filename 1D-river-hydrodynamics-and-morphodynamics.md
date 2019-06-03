@@ -21,7 +21,7 @@ The model solves the conservation form of the full 1D St-Venant equations.
 ![\frac{\partial Q}{\partial t}+\frac{\partial }{\partial x}\left ( v^{2}A \right )+gA\left ( S_{0}-S_{f} \right )=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;Q}{\partial&space;t}&plus;\frac{\partial&space;}{\partial&space;x}\left&space;(&space;v^{2}A&space;\right&space;)&plus;gA\left&space;(&space;S_{0}-S_{f}&space;\right&space;)=0)
 
 ## Numerical solution
-The model uses an implicit Preissmann Box scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < &theta; < 1.0. Typically, for a balance of stability and accuracy, 0.6 < &theta; < 0.8.
+The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < &theta; < 1.0. Typically, for a balance of stability and accuracy, 0.6 < &theta; < 0.8.
 
 [[images/PreissmannSchemeFig.png]]
 
@@ -32,6 +32,34 @@ The model uses an implicit Preissmann Box scheme to discretise the St-Venant equ
 ![f=\frac{\theta \left (f_{i+1}^{k+1} + f_{i}^{k+1} \right )+\left ( 1-\theta \right )\left (f_{i+1}^{k} + f_{i}^{k} \right )}{2}](https://latex.codecogs.com/png.latex?\large&space;f=\frac{\theta&space;\left&space;(f_{i&plus;1}^{k&plus;1}&space;&plus;&space;f_{i}^{k&plus;1}&space;\right&space;)&plus;\left&space;(&space;1-\theta&space;\right&space;)\left&space;(f_{i&plus;1}^{k}&space;&plus;&space;f_{i}^{k}&space;\right&space;)}{2})
 
 # Morphodynamics
-## Sediment transport
+## Bedload transport
+The model uses the Bagnold (1980) streampower approach to calculating bedload transport, assuming a uniform, single size sediment. 
+
+![i_b = \left ( i_b \right )_* \left (\frac{\omega-\omega_0}{\left (\omega-\omega_0  \right )_*}  \right )^{3/2} \left (\frac{h}{h_*}  \right )^{-2/3} \left (\frac{D}{D_*}  \right )^{-1/2}](https://latex.codecogs.com/gif.latex?i_b&space;=&space;\left&space;(&space;i_b&space;\right&space;)_*&space;\left&space;(\frac{\omega-\omega_0}{\left&space;(\omega-\omega_0&space;\right&space;)_*}&space;\right&space;)^{3/2}&space;\left&space;(\frac{h}{h_*}&space;\right&space;)^{-2/3}&space;\left&space;(\frac{D}{D_*}&space;\right&space;)^{-1/2})
+
+Where:
+- *i<sub>b</sub>* is transport rate of bedload (immersed weight per unit width, kg m<sup>-1</sup> s<sup>-1</sup>)
+- *&omega;* is streampower per unit bed area: *&omega; = &rho; S V h*
+- *&omega;<sub>0</sub>* is the nominal threshold value of *&omega;* at which bed movement starts: *&omega;<sub>0</sub>* &approx; 5.75 ( *&gamma; D &theta;<sub>0</sub>* )<sup>3/2</sup> (*g* / *&rho;* )<sup>1/2</sup> log( 12*h*/*D* )
+- *h* is water depth
+- *D* is the modal bed material grain size (assuming unimodal sediment)
+- *&rho;* is water density
+- *&theta;<sub>0</sub>* is the critical shields stress, assumed to have a constant value of 0.04
+and starred values refer to reference values from experimental data. Bagnold (1980) supplies values based on experimental data:
+- (*i<sub>b</sub>*)<sub>&ast;</sub> = 0.1 kg m<sup>-1</sup> s<sup>-1</sup>
+- (*&omega;* - *&omega;<sub>0</sub>*)<sub>&ast;</sub> = 0.5 kg m<sup>-1</sup> s<sup>-1</sup>
+- *h<sub>&ast;</sub>* = 0.1 m
+- *D<sub>&ast;</sub>* = 0.0011 m
+
+To convert *i<sub>b</sub> B* into total volumetric transport rate at each cross section, *Q<sub>s</sub>* (bulk volume of bed material, including voids).
+
+*Q<sub>s</sub>* = *i<sub>b</sub> B* / (*&rho;<sub>s</sub>* (1 - *&alpha;*))
+*&rho;<sub>s</sub>* = sediment density
+
+Where:
+- *&alpha;* = void ratio
 
 ## Morphological updating
+
+# References
+Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042

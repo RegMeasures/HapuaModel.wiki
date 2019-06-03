@@ -7,7 +7,7 @@ HapuaModel is a morphological model of hapua evolution. The model is driven by t
 
 ## How the model works
 1. Overview
-2. [1D river hydrodynamics and morphology](../1D-river-hydrodynamics-and-morphodynamics)
+2. [1D river hydrodynamics and morphology](1D-river-hydrodynamics-and-morphodynamics)
 3. 1-Line shoreline model
 4. Wave overtopping/overwashing
 5. Inter-model connectivity
@@ -18,4 +18,4 @@ HapuaModel is a morphological model of hapua evolution. The model is driven by t
 3. Model outputs
 
 ## Model development
-1. [Introduction to using the GitHub repository](../Introduction-to-using-the-GitHub-repository)
+1. [Introduction to using the GitHub repository](Introduction-to-using-the-GitHub-repository)

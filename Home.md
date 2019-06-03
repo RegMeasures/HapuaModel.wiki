@@ -19,3 +19,4 @@ HapuaModel is a morphological model of hapua evolution. The model is driven by t
 
 ## Model development
 1. [Introduction to using the GitHub repository](Introduction-to-using-the-GitHub-repository)
+2. [Directory structure](Directory-structure)

@@ -6,7 +6,7 @@ HapuaModel is a morphological model of hapua evolution. The model is driven by t
 2. Setting up the python environment
 
 ## How the model works
-1. Overview
+1. [Overview](Overview)
 2. [1D river hydrodynamics and morphology](1D-river-hydrodynamics-and-morphodynamics)
 3. 1-Line shoreline model
 4. Wave overtopping/overwashing

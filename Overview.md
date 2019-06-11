@@ -23,6 +23,8 @@ HapuaMod converts the shoreline, outlet channel and lagoon geometry from real wo
 * the origin is the point on this line closest to where the river enters the lagoon; 
 * the Y-axis is directed positive offshore.
 
+[[images/ModelCoordinateSystemFig.png]]
+
 ## Schematisation
 HapuaMod tracks the position of the shoreline, outlet channel and lagoon using an evenly spaced set of approximately shore normal transects. 
 

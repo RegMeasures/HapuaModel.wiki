@@ -11,6 +11,7 @@ HapuaModel is a morphological model of hapua evolution. The model is driven by t
 3. 1-Line shoreline model
 4. Wave overtopping/overwashing
 5. Inter-model connectivity
+6. [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
 
 ## How to run the model
 1. Model configuration

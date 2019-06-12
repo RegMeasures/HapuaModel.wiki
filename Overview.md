@@ -23,10 +23,30 @@ HapuaMod converts the shoreline, outlet channel and lagoon geometry from real wo
 * the origin is the point on this line closest to where the river enters the lagoon; 
 * the Y-axis is directed positive offshore.
 
-[[images/ModelCoordinateSystemFig.png]]
+| [[images/ModelCoordinateSystemFig.png]] |
+|:--:|
+|*Example map view of model initial conditions showing location and orientation of the model co-ordinate system.*|
+
+| [[images/LagoonInModelCoordinatesFig.png]] |
+|:--:|
+|*The same lagoon after conversion into the model coordinate system.*|
 
 ## Schematisation
-HapuaMod tracks the position of the shoreline, outlet channel and lagoon using an evenly spaced set of approximately shore normal transects. 
+HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a set of shore normal transects. The transects extend in the model Y-direction and are evenly spaced in the model X-direction. At each transect the model tracks the:
+* Y-coordinate of the shoreline position.
+* Y-coordinates of the seaward and lagoonward edges of the outlet channel (null if there is no outlet channel at a given transect).
+* Y-coordinate of the seaward edge of the lagoon (i.e. the barrier backshore).
+* Y-coordinate of the backshore cliff toe.
+* Elevation of the barrier crest (either side of the outlet channel if present).
+* Elevation of the outlet channel bed (if outlet channel present at transect).
+* Elevation of the lagoon bed.
+
+The model also tracks aspects of the outlet channel and river which do not fit neatly onto the transect system:
+* Y-coordinate of the outlet channel centreline at its upstream and downstream ends (to enable continuous tracking of there position as they migrate).
+* Width and bed elevation of the ends of the outlet channel.
+* Bed elevation of each river cross-section upstream of the lagoon.
+
+The backshore cliff top elevation and closure depth for shoreline modelling are assumed constant in HapuaMod.
 
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042

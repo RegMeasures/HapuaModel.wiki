@@ -15,3 +15,6 @@ Inputs contains the model configuration file and other associated input files fo
 
 ## [preprocessing](../../tree/master/preprocessing)
 Preprocessing contains scripts to help prepare model inputs.
+
+## [tests](../../tree/master/tests)
+Scripts to test different specific parts of model functionality during model development.

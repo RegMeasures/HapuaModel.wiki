@@ -22,6 +22,10 @@ The model solves the conservation form of the full 1D St-Venant equations.
 
 Where the first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term.
 
+*S<sub>f</sub>* is the friction slope, calculated from Manning roughness using a wide channel assumption:
+
+![S_f=\frac{v^2n^2}{h^{\frac{4}{3}}}](https://latex.codecogs.com/gif.latex?S_f=\frac{v^2n^2}{h^{\frac{4}{3}}})
+
 ### Numerical solution
 The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < &theta; < 1.0. Typically, for a balance of stability and accuracy, 0.6 < &theta; < 0.8.
 

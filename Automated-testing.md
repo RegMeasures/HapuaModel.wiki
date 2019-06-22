@@ -1,7 +1,7 @@
 The [tests folder](../tree/master/tests) contains various scripts for testing different aspects of hapuamod:
 
 ## Hydraulics
-[TestHydraulics.py](../tree/master/tests/TestHydraulics.py) runs a series of tests on the steady and unsteady 1D hydrodynamics solvers in the [riv module](../tree/master/hapuamod/riv). Results from the tests, including statistics on speed and accuracy, as well as plots of results, are output to an html file. The tests are:
+[TestHydraulics.py](../tree/master/tests/TestHydraulics.py) runs a series of tests on the steady and unsteady 1D hydrodynamics solvers in the [riv module](../tree/master/hapuamod/riv.py). Results from the tests, including statistics on speed and accuracy, as well as plots of results, are output to an html file. The tests are:
 
 | Test | Name | Checks |
 |------|--------|---------|

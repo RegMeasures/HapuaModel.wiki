@@ -1,6 +1,6 @@
 The directory structure of the HapuaModel repository is:
 
-## [hapuamod](../../tree/master/hapuamod)
+## [hapuamod](../tree/master/hapuamod)
 hapuamod is structured as a python "package" containing all of the main model code within python "modules". The main modules are:
 * [core.py](../../tree/master/hapuamod/core.py) - main code for running model, calls other modules and contains main time-stepping loop.
 * [coast.py](../../tree/master/hapuamod/coast.py) - calculation of longshore and cross-shore transport rates

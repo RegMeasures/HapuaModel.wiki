@@ -4,3 +4,4 @@ There are several complexities which can occur during the morphological evolutio
 ## Truncation
 ## Lagoon extension
 ## Offline/dead sections of outlet channel
+## Barrier breach

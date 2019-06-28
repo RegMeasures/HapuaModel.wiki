@@ -27,7 +27,7 @@ Where the first equation is the *Continuity equation* and the second is the *Mom
 ![S_f=\frac{v^2n^2}{h^{\frac{4}{3}}}](https://latex.codecogs.com/gif.latex?S_f=\frac{v^2n^2}{h^{\frac{4}{3}}})
 
 ### Numerical solution
-The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < &theta; < 1.0. Typically, for a balance of stability and accuracy, 0.6 < &theta; < 0.8.
+The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < *&theta;* < 1.0. Typically, for a balance of stability and accuracy, 0.6 < *&theta;* < 0.8.
 
 [[images/PreissmannSchemeFig.png]]
 
@@ -66,6 +66,16 @@ Where:
 - *&alpha;* = void ratio
 
 ### Morphological updating
+
+The rate of deposition/erosion at each cross-section is calculated using the Exner approach based on the difference in transport rate from upstream of the cross-section to downstream of the cross-section, i.e.
+
+![\frac{{dV_s}_{i}}{dt} = {Q_s}_{i-\frac{1}{2}} - {Q_s}_{i+\frac{1}{2}}](https://latex.codecogs.com/gif.latex?\frac{{dV_s}_{i}}{dt}&space;=&space;{Q_s}_{i-\frac{1}{2}}&space;-&space;{Q_s}_{i&plus;\frac{1}{2}}) 
+
+In order to calculate erosion and deposition at each cross-section using the Exner approach we first need to know the bedload transport rate at the reaches in between each cross-section. A partial upwinding approach is applied to calculate bedload transport in each reach by introducing a spatial weighting coefficient, *&psi;*, set in the range 0 < *&psi;* < 0.5. This has been selected as as central approach (*&psi;* = 0.5) results in oscillatory bed elevation (and width) instabilities.
+
+![{Q_s}_{i+\frac{1}{2}}=\left ( 1-\psi \right ){Q_s}_i+\psi {Q_s}_{i+1}](https://latex.codecogs.com/gif.latex?{Q_s}_{i&plus;\frac{1}{2}}=\left&space;(&space;1-\psi&space;\right&space;){Q_s}_i&plus;\psi&space;{Q_s}_{i&plus;1})
+
+To enable the calculation of erosion/deposition at the downstream cross-section an additional 'dummy' cross-section has been introduce at the downstream end of the model. This cross-section has the same width as the downstream end of the outlet channel and it's bed level is set to the minimum of either the bed level of the downstream end of the outlet channel, or a specified bed level '*MaxOutletElev*' (see input file specifications). This dummy cross-section is included in the hydraulics calculations.
 
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042

@@ -56,7 +56,7 @@ Aspects of the outlet channel and river which do not fit neatly onto the transec
 * Width and bed elevation of the ends of the outlet channel.
 * Bed elevation of each river cross-section upstream of the lagoon.
 
-Prior to conducting hydraulic calculation hapuamod assembles a continuous channel from:
+Prior to conducting hydraulic calculations HapuaMod assembles a continuous channel from:
 1. the river cross-sections
 2. lagoon cross-sections from the online part of the lagoon
 3. upstream end cross-section of the outlet channel

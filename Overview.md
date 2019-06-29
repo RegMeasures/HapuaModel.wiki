@@ -43,6 +43,10 @@ HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a
 * Water level and velocity in the online parts of the lagoon and outlet channel
 The backshore cliff top elevation and closure depth for shoreline modelling are assumed constant in HapuaMod.
 
+| [[images/TransectSchematisation.png]] |
+|:--:|
+|*Schematised transect through the hāpua barrier and lagoon (outlet channel banks, outlet bed level, inner barrier height, lagoon edge and lagoon bed level are not present for every transect)*|
+
 Aspects of the outlet channel and river which do not fit neatly onto the transect system and are tracked separately are the:
 * X-coordinate of the outlet channel centreline at its upstream and downstream ends (to enable continuous tracking of their position as they migrate).
 * Width and bed elevation of the ends of the outlet channel.

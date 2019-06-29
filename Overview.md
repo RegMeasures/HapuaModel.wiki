@@ -64,6 +64,8 @@ Prior to conducting hydraulic calculation hapuamod assembles a continuous channe
 5. downstream end cross-section of the outlet channel
 6. dummy cross-section at the downstream boundary (see [1D river hydrodynamics and morphodynamics](1D-river-hydrodynamics-and-morphodynamics) for an explanation of the dummy section).
 
+Each (rectangular) cross-section on the combined channel has properties: bed elevation, cross-section width, distance to next cross-section, water depth and cross-section mean velocity
+
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042
 

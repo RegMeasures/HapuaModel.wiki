@@ -13,7 +13,11 @@ Deposition in a cross-section is always accounted for by raising the cross-secti
 
 Full details of the fluvial model are given [here](1D-river-hydrodynamics-and-morphodynamics).
 
-### Longshore transport model (1-Line shoreline model)
+### Longshore transport model (1-line shoreline model)
+
+Hapuamod includes a very simple 1-line shoreline model to simulate longshore transport and horizontal movement (advance/retreat) of the shoreline. At each morphological timestep the model calculates the angle of each shoreline segment between transects. Based on this angle the model refracts wave energy to the breakpoint and calculates longshore transport rate using the CERC formula (Coastal Engineering Research Center 1984, Komar 1971). The rate of deposition/erosion of sediment at each transect is calculated from the difference in longshore transport between the shore segments either side of it. The volumetric deposition/erosion each timestep is converted into an advance/retreat distance by dividing by the shoreface area, calculated as the distance between transects multiplied by the depth from the barrier crest to a fixed 'closure depth' specified in the input file (see the transect schematisation figure below).
+
+Full details of the 1-line shoreline model are given [here](1-line-shoreline-model)
 
 ### Cross-shore model (shore profile model) 
 
@@ -62,3 +66,7 @@ Prior to conducting hydraulic calculation hapuamod assembles a continuous channe
 
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042
+
+Coastal Engineering Research Center (1984) Shore protection manual. US Army Corps of Engineers, Vicksburg, Mississippi. https://doi.org/10.5962/bhl.title.47830
+
+Komar P.D. (1971) The Mechanics of Sand Transport on Beaches. J Geophys Res 76(3):713–721. http://dx.doi.org/10.1029/JC076i003p00713

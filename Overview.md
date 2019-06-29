@@ -40,13 +40,21 @@ HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a
 * Elevation of the barrier crest (either side of the outlet channel if present).
 * Elevation of the outlet channel bed (if outlet channel present at transect).
 * Elevation of the lagoon bed.
+* Water level and velocity in the online parts of the lagoon and outlet channel
+The backshore cliff top elevation and closure depth for shoreline modelling are assumed constant in HapuaMod.
 
-The model also tracks aspects of the outlet channel and river which do not fit neatly onto the transect system:
-* Y-coordinate of the outlet channel centreline at its upstream and downstream ends (to enable continuous tracking of there position as they migrate).
+Aspects of the outlet channel and river which do not fit neatly onto the transect system and are tracked separately are the:
+* X-coordinate of the outlet channel centreline at its upstream and downstream ends (to enable continuous tracking of their position as they migrate).
 * Width and bed elevation of the ends of the outlet channel.
 * Bed elevation of each river cross-section upstream of the lagoon.
 
-The backshore cliff top elevation and closure depth for shoreline modelling are assumed constant in HapuaMod.
+Prior to conducting hydraulic calculation hapuamod assembles a continuous channel from:
+1. the river cross-sections
+2. lagoon cross-sections from the online part of the lagoon
+3. upstream end cross-section of the outlet channel
+4. online outlet channel cross-sections where the outlet channel crosses transect lines
+5. downstream end cross-section of the outlet channel
+6. dummy cross-section at the downstream boundary (see [1D river hydrodynamics and morphodynamics](1D-river-hydrodynamics-and-morphodynamics) for an explanation of the dummy section.
 
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042

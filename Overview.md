@@ -49,7 +49,7 @@ The backshore cliff top elevation and closure depth for shoreline modelling are 
 
 | [[images/TransectSchematisation.png]] |
 |:--:|
-|*Schematised transect through the hāpua barrier and lagoon (outlet channel banks, outlet bed level, inner barrier height, lagoon edge and lagoon bed level are not present for every transect)*|
+|*Schematised transect through the hāpua barrier and lagoon (outlet channel banks/outlet bed level/inner barrier height, and lagoon edge/lagoon bed level are only present for transects intersected by outlet channel or lagoon respectively)*|
 
 Aspects of the outlet channel and river which do not fit neatly onto the transect system and are tracked separately are the:
 * X-coordinate of the outlet channel centreline at its upstream and downstream ends (to enable continuous tracking of their position as they migrate).
@@ -62,7 +62,7 @@ Prior to conducting hydraulic calculation hapuamod assembles a continuous channe
 3. upstream end cross-section of the outlet channel
 4. online outlet channel cross-sections where the outlet channel crosses transect lines
 5. downstream end cross-section of the outlet channel
-6. dummy cross-section at the downstream boundary (see [1D river hydrodynamics and morphodynamics](1D-river-hydrodynamics-and-morphodynamics) for an explanation of the dummy section.
+6. dummy cross-section at the downstream boundary (see [1D river hydrodynamics and morphodynamics](1D-river-hydrodynamics-and-morphodynamics) for an explanation of the dummy section).
 
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042

@@ -36,7 +36,7 @@ HapuaMod converts the shoreline, outlet channel and lagoon geometry from real wo
 |*The same lagoon after conversion into the model coordinate system.*|
 
 ## Schematisation
-HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a set of shore normal transects. The transects extend in the model Y-direction and are evenly spaced in the model X-direction. At each transect the model tracks the:
+HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a set of shore normal transects. The transects extend in the model Y-direction and are evenly spaced in the model X-direction. The hapua mod transect schematisation has similarities to the barrier retreat model of Lorenzo-Trueba and Ashton (2014). At each transect the model tracks the:
 * Y-coordinate of the shoreline position.
 * Y-coordinates of the seaward and lagoonward edges of the outlet channel (null if there is no outlet channel at a given transect).
 * Y-coordinate of the seaward edge of the lagoon (i.e. the barrier backshore).
@@ -72,3 +72,5 @@ Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flume
 Coastal Engineering Research Center (1984) Shore protection manual. US Army Corps of Engineers, Vicksburg, Mississippi. https://doi.org/10.5962/bhl.title.47830
 
 Komar P.D. (1971) The Mechanics of Sand Transport on Beaches. J Geophys Res 76(3):713–721. http://dx.doi.org/10.1029/JC076i003p00713
+
+Lorenzo-Trueba J., Ashton A.D. (2014) Rollover, drowning, and discontinuous retreat: Distinct modes of barrier response to sea-level rise arising from a simple morphodynamic model. J Geophys Res Earth Surf 119. https://doi.org/10.1002/2013JF002941

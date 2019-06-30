@@ -21,6 +21,10 @@ Full details of the 1-line shoreline model are given [here](1-line-shoreline-mod
 
 ### Cross-shore model (shore profile model) 
 
+The cross-shore morphology model is very simple and only considers overtopping/overwashing effects on barrier height and width. Evolution of the shoreface profile is completely neglected.
+
+Runup is calculated using the equation for gravel beaches derived by Poate et al 2016.
+
 ## Model coordinate system
 HapuaMod converts the shoreline, outlet channel and lagoon geometry from real world Eastings and Northings into a model coordinate system where:
 * the X-axis is a straight line fitted to the initial shoreline position;
@@ -74,3 +78,5 @@ Coastal Engineering Research Center (1984) Shore protection manual. US Army Corp
 Komar P.D. (1971) The Mechanics of Sand Transport on Beaches. J Geophys Res 76(3):713–721. http://dx.doi.org/10.1029/JC076i003p00713
 
 Lorenzo-Trueba J., Ashton A.D. (2014) Rollover, drowning, and discontinuous retreat: Distinct modes of barrier response to sea-level rise arising from a simple morphodynamic model. J Geophys Res Earth Surf 119. https://doi.org/10.1002/2013JF002941
+
+Poate T.G., McCall R.T., Masselink G. (2016) A new parameterisation for runup on gravel beaches. Coast Eng 117:176–190. http://dx.doi.org/10.1016/j.coastaleng.2016.08.003

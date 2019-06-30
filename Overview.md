@@ -75,8 +75,8 @@ Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flume
 
 Coastal Engineering Research Center (1984) Shore protection manual. US Army Corps of Engineers, Vicksburg, Mississippi. https://doi.org/10.5962/bhl.title.47830
 
-Komar P.D. (1971) The Mechanics of Sand Transport on Beaches. J Geophys Res 76(3):713–721. http://dx.doi.org/10.1029/JC076i003p00713
+Komar P.D. (1971) The Mechanics of Sand Transport on Beaches. J Geophys Res 76(3):713–721. https://doi.org/10.1029/JC076i003p00713
 
 Lorenzo-Trueba J., Ashton A.D. (2014) Rollover, drowning, and discontinuous retreat: Distinct modes of barrier response to sea-level rise arising from a simple morphodynamic model. J Geophys Res Earth Surf 119. https://doi.org/10.1002/2013JF002941
 
-Poate T.G., McCall R.T., Masselink G. (2016) A new parameterisation for runup on gravel beaches. Coast Eng 117:176–190. http://dx.doi.org/10.1016/j.coastaleng.2016.08.003
+Poate T.G., McCall R.T., Masselink G. (2016) A new parameterisation for runup on gravel beaches. Coast Eng 117:176–190. http://doi.org/10.1016/j.coastaleng.2016.08.003

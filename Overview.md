@@ -21,9 +21,12 @@ Full details of the 1-line shoreline model are given [here](1-line-shoreline-mod
 
 ### Cross-shore model (shore profile model) 
 
-The cross-shore morphology model is very simple and only considers overtopping/overwashing effects on barrier height and width. Evolution of the shoreface profile is completely neglected.
-
-Runup is calculated using the equation for gravel beaches derived by Poate et al 2016.
+The cross-shore morphology model is very simple and only considers overtopping/overwashing effects on barrier height and width. Evolution of the shoreface profile is completely neglected. The process for calculating morphological evolution due to overtopping/overwashing is:
+1. Runup height above still water level is calculated using the equation for gravel beaches derived by Poate et al 2016. 
+2. Overwash potential is calculated as *sea level* plus *runup* minus *barrier crest height* (as in Matias et al. 2012). 
+3. If overwash potential is positive (i.e. runup greater than barrier crest height) then cross-shore transport rate is calculated as a function of overwash potential.
+4. Cross-shore transport is partitioned between overtopping (sediment deposited onto top of barrier) and overwashing (sediment deposited on back of barrier). The proportion of sediment overwashing increases for higher overwash potential, and reduces for greater barrier width.
+5. Morphology is updated by taking sediment off the foreshore and moving it to the barrier top/back.
 
 ## Model coordinate system
 HapuaMod converts the shoreline, outlet channel and lagoon geometry from real world Eastings and Northings into a model coordinate system where:
@@ -78,5 +81,7 @@ Coastal Engineering Research Center (1984) Shore protection manual. US Army Corp
 Komar P.D. (1971) The Mechanics of Sand Transport on Beaches. J Geophys Res 76(3):713–721. https://doi.org/10.1029/JC076i003p00713
 
 Lorenzo-Trueba J., Ashton A.D. (2014) Rollover, drowning, and discontinuous retreat: Distinct modes of barrier response to sea-level rise arising from a simple morphodynamic model. J Geophys Res Earth Surf 119. https://doi.org/10.1002/2013JF002941
+
+Matias A., Williams J.J., Masselink G., Ferreira Ó. (2012) Overwash threshold for gravel barriers. Coast Eng 63:48–61. http://www.sciencedirect.com/science/article/pii/S0378383911001980
 
 Poate T.G., McCall R.T., Masselink G. (2016) A new parameterisation for runup on gravel beaches. Coast Eng 117:176–190. http://doi.org/10.1016/j.coastaleng.2016.08.003

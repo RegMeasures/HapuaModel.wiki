@@ -1,6 +1,3 @@
-## Intro
-HapuaMod is model of hāpua hydrodynamics and morphodynamics. 
-
 ## Model components
 HapuaMod is a pseudo 2D model consisting of three interlinked 1D models:
 

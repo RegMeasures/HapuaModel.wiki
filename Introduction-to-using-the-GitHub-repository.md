@@ -6,7 +6,7 @@ I am using the GitHub [issues](../../issues) and [projects](../../projects) func
 **GitHub** is a web-based hosting service for version control using Git. GitHub is free to use for open-source projects (such as HapuaModel). The source code for HapuaModel is stored online in a GitHub repository at: https://github.com/RegMeasures/HapuaModel/
 
 ## Projects
-I am using GitHub's "projects" functionality as to keep track of progress and maintain lists of model developments I need to complete for different broad areas of HapuaModel. Within each project tasks (issues) are labelled "To do", "In progress" or "Done".
+I am using GitHub's [projects](../../projects) functionality as to keep track of progress and maintain lists of model developments I need to complete for different broad areas of HapuaModel. Within each project tasks (issues) are labelled "To do", "In progress" or "Done".
 
 ## Issues
 [Issues](../../issues) describe specific tasks for model development, bugs which need fixing, nice-to-have enhancements, etc. Issues are the best place to ask questions, record notes or discuss things. Most issues are assigned to specific projects, and the [projects](../../projects) page is probably the best place to find specific issues. Issues can be cross-referenced from comments, commits or other issues using the hash symbol followed by the issue number, which will automatically get turned into a hyperlink, e.g. [#14](../../issues/14). It's possible to reference specific GitHub users (so they get notified by email), for example to ask a question, using the @ symbol followed by their username, e.g. @RegMeasures or @cochrane01. Creating a username for yourself and logging in will make it easier to interact with model development.

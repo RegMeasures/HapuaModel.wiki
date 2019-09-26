@@ -13,7 +13,7 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 1. [Overview](Overview)
 2. [1D river hydrodynamics and morphology](1D-river-hydrodynamics-and-morphodynamics)
 3. [1-Line shoreline model](1-line-shoreline-model)
-4. Wave overtopping/overwashing
+4. [Wave overtopping/overwashing](Wave-overtopping-overwashing)
 5. Inter-model connectivity
 6. [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
 

@@ -4,15 +4,29 @@ The only cross-shore processes included in HapuaMod are wave overtopping and ove
 HapuaMod calculates runup at each shore transect, and from this calculates overtopping potential, the runup height relative to the local barrier crest elevation.
 
 ## Runup and overtopping potential
-Runup height relative to barrier crest elevation has been shown to provide a good predictor of the likelihood of overtopping or overwashing (Bergillos et al., 2017; Matias et al., 2012; Sallenger, 2000).
+Runup height relative to barrier crest elevation has been shown to provide a good predictor of the likelihood of overtopping or overwashing (Bergillos et al., 2017; Matias et al., 2012; Sallenger, 2000). In HapuaMod runup height, *R<sub>high</sub>*, is calculated as the sum of sea level, *&eta;*, and 2% exceedance probability runup height above the still water level, *R<sub>2%</sub>*. Sea level includes the effect of astronomic tides, storm surge and sea level rise (these should be included within the input time-series of sea level).
 
+![R_{high}=\eta +R_{2\%}](https://latex.codecogs.com/gif.latex?R_{high}=\eta&space;&plus;R_{2\%})
 
+Various formulas are available to calculate *R<sub>2%</sub>* but based on an initial analysis of their suitability for modelling the Hurunui H&#257;pua the Poate et al (2016) formula has been selected for implementation in HapuaMod (Measures et al. submitted)
+
+![R_{2\%}=0.49{\beta _f}^{0.5}{T_z}{H_0}](https://latex.codecogs.com/gif.latex?R_%7B2%5C%25%7D%3D0.49%7B%5Cbeta%20_f%7D%5E%7B0.5%7D%7BT_z%7D%7BH_0%7D)
+
+Where:
+* *&Beta;<sub>f</sub>* is beachface slope (assumed constant and specified as an input parameter: `[PhysicalParameters]` `BeachSlope`)
+* *H<sub>0</sub>* is significant deep-water wave height
+* *L<sub>0</sub>* is the deep-water wave length
+* *T<sub>z</sub>* is the mean wave period
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246
 
 Matias A., Williams J.J., Masselink G., Ferreira Ó. (2012) Overwash threshold for gravel barriers. Coast Eng 63:48–61. http://www.sciencedirect.com/science/article/pii/S0378383911001980
 
+Measures, R.J., Hart, D.E., Cochrane, T.A., Hicks, D.M. (submitted) Processes controlling river-mouth lagoon dynamics on high-energy mixed sand and gravel coasts. Marine Geology.
+
 Orford J.D., Carter R.W.G. (1982) Crestal Overtop and Washover Sedimentation on a Fringing Sandy Gravel Barrier Coast, Carnsore Point, Southeast Ireland. J Sediment Petrol 52(1):265–278.
+
+Poate T.G., McCall R.T., Masselink G. (2016) A new parameterisation for runup on gravel beaches. Coast Eng 117:176–190. http://dx.doi.org/10.1016/j.coastaleng.2016.08.003
 
 Sallenger A.H. (2000) Storm Impact Scale for Barrier Islands. J Coast Res 16(3):890–895.

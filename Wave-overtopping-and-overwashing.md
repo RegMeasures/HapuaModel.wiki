@@ -4,11 +4,13 @@ The only cross-shore processes included in HapuaMod are wave overtopping and ove
 HapuaMod calculates runup at each shore transect, and from this calculates overtopping potential, the runup height relative to the local barrier crest elevation.
 
 ## Runup and overtopping potential
-Runup height relative to barrier crest elevation has been shown to provide a good predictor of the likelihood of overtopping or overwashing (Bergillos et al., 2017; Matias et al., 2012; Sallenger, 2000). In HapuaMod runup height, *R<sub>high</sub>*, is calculated as the sum of sea level, *&eta;*, and 2% exceedance probability runup height above the still water level, *R<sub>2%</sub>*. Sea level includes the effect of astronomic tides, storm surge and sea level rise (these should be included within the input time-series of sea level).
+Runup height relative to barrier crest elevation (Overtopping potential, *OP*) has been shown to provide a good predictor of the likelihood of overtopping or overwashing (Bergillos et al., 2017; Matias et al., 2012; Sallenger, 2000). In HapuaMod runup height, *R<sub>high</sub>*, is calculated as the sum of sea level, *&eta;*, and 2% exceedance probability runup height above the still water level, *R<sub>2%</sub>*. Sea level includes the effect of astronomic tides, storm surge and sea level rise (these should be included within the input time-series of sea level). Overtopping potential is the excess runup height above the barrier crest height, *z<sub>barrier</sub>*.
 
 ![R_{high}=\eta +R_{2\%}](https://latex.codecogs.com/gif.latex?R_{high}=\eta&space;&plus;R_{2\%})
 
-Various formulas are available to calculate *R<sub>2%</sub>* but based on an initial analysis of their suitability for modelling the Hurunui H&#257;pua the Poate et al (2016) formula has been selected for implementation in HapuaMod (Measures et al. submitted)
+![OP=R_{high}-z_{barrier}](https://latex.codecogs.com/gif.latex?OP=R_{high}-z_{barrier})
+
+Various formulas are available to calculate *R<sub>2%</sub>* but based on an initial analysis of their suitability for modelling the Hurunui H&#257;pua the Poate et al (2016) formula has been selected for implementation in HapuaMod (Measures et al. submitted).
 
 ![R_{2\%}=0.49{\beta _f}^{0.5}{T_z}{H_0}](https://latex.codecogs.com/gif.latex?R_%7B2%5C%25%7D%3D0.49%7B%5Cbeta%20_f%7D%5E%7B0.5%7D%7BT_z%7D%7BH_0%7D)
 
@@ -17,6 +19,18 @@ Where:
 * *H<sub>0</sub>* is significant deep-water wave height
 * *L<sub>0</sub>* is the deep-water wave length
 * *T<sub>z</sub>* is the mean wave period
+
+## Sediment transport rates due to overtopping/overwashing
+
+Donnelly et al. (2006) review modelling approaches for coastal overwash. One of the simplest equations for the calculation of overtopping/overwashing sediment transport per unit length of beach, *q<sub>s,ot</sub>*, is that used by Tanaka et al. (2002) which takes the form:
+
+![Q_{s,ot}=\alpha(OP)^n](https://latex.codecogs.com/gif.latex?Q_{s,ow}=\alpha(OP)^n)
+
+Where *&alpha;* and *n* are empirical parameters (physical parameters `OT_coef` and `OT_exp` respectively in the model inputs). Suggested values for these coefficients (for sandy barriers) are *&alpha;* = 0.5 and *n* = 2 (Donnelly et al. 2006, Tominaga and Sakuma 1971).
+
+Whilst this approach was developed for sandy barriers it seems to have some efficacy for gravel barriers, for example applying the equation to the experimental data of Matias et al. (2012) gives:
+
+
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246
@@ -30,3 +44,5 @@ Orford J.D., Carter R.W.G. (1982) Crestal Overtop and Washover Sedimentation on 
 Poate T.G., McCall R.T., Masselink G. (2016) A new parameterisation for runup on gravel beaches. Coast Eng 117:176–190. http://dx.doi.org/10.1016/j.coastaleng.2016.08.003
 
 Sallenger A.H. (2000) Storm Impact Scale for Barrier Islands. J Coast Res 16(3):890–895.
+
+Tanaka H., Suntoyo, Nagasawa T. (2002) Sediment Intrusion Into Gamo Lagoon By Wave Overtopping. In: Proceedings 28th Coastal Engineering Conference. ASCE, Cardiff, Wales. p 823–835.

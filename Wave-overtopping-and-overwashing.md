@@ -28,9 +28,10 @@ Donnelly et al. (2006) review modelling approaches for coastal overwash. One of 
 
 Where *&alpha;* and *n* are empirical parameters (physical parameters `OT_coef` and `OT_exp` respectively in the model inputs). Suggested values for these coefficients (for sandy barriers) are *&alpha;* = 0.5 and *n* = 2 (Donnelly et al. 2006, Tominaga and Sakuma 1971).
 
-Whilst this approach was developed for sandy barriers it seems to have some efficacy for gravel barriers, for example applying the equation to the experimental data of Matias et al. (2012) gives:
+Whilst this approach was developed for sandy barriers it seems to have some efficacy for gravel barriers, for example applying the equation to the experimental data of Matias et al. (2012), using *n* = 2 and various values of *&alpha;* gives:
 
-
+[[images/MatiasOverwashRateGraph.png]]
+*Original plot copied from Matias et al. (2012) and overplotted with calculated overwash rates based on the above equation.
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246

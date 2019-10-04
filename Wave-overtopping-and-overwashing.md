@@ -30,12 +30,19 @@ Where *&alpha;* and *n* are empirical parameters (physical parameters `OT_coef` 
 
 Whilst this approach was developed for sandy barriers it seems to have some efficacy for gravel barriers, although with a lower *&alpha;* coefficient. For example applying the equation to the experimental data of Matias et al. (2012), using *n* = 2 and various values of *&alpha;* gives:
 
-[[images/MatiasOverwashRateGraph.png]]
-***Figure: Comparison of experimentally observed overwash rates with rates estimated using equation.** Original plot copied from Matias et al. (2012) and overplotted with calculated overwash rates based on the above equation.*
+| [[images/MatiasOverwashRateGraph.png]] |
+|:--:|
+|*Comparison of experimentally observed overwash rates with rates estimated using equation. Original plot copied from Matias et al. (2012) and overplotted with calculated overwash rates based on the above equation.*|
 
-## Partitioning overtopping and overwashing
+## Morphological updating: Partitioning overtopping and overwashing
 
-## Morphological updating
+HapuaMod tracks the horizontal position of the barrier as well as its crest height (see [model schematisation](../Overview#Schematisation)). In order to update the barrier geometry based on the computed overtopping/overwashing rate it is necessary to know where sediment is moving from and to. This requires partitioning the cross-shore transport into overtopping (i.e. sediment deposited onto the barrier crest), and overwashing (i.e. sediment deposited on the barrier backshore). Lorenzo-Trueba and Ashton (2014) partition between overtopping and overwashing based on 'deficit volumes' i.e. the volume of sediment required to enlarge the barrier to an equilibrium barrier width, *W<sub>e</sub>*, and equilibrium barrier height,*H<sub>e</sub>*:
+
+| [[images/LorenzoTruebaAshton_OverwashPartitioning.png]] |
+|:--:|
+|*Lorenzo-Trueba and Ashton deficit volume approach to calculating overwashing/overtopping (Fig 4, Lorenzo-Trueba and Ashton 2014)*|
+
+Whilst this approach would be straightforward to implement it means the partitioning would be solely a function of barrier geometry, rather than the wave properties. This is appropriate for the long timescales of shoreline evolution which are simulated by Lorenzo-Trueba and Ashton (2014). We prefer to use an approach based on the overtopping potential as observations indicate that overtopping potential is a good indicator of the likelihood of overwashing vs overtopping (Matias et al 2012), which is consistent with our observations of the Hurunui Hāpua (Measures et al, submitted).
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246

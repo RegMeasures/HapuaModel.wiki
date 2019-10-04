@@ -22,16 +22,20 @@ Where:
 
 ## Sediment transport rates due to overtopping/overwashing
 
-Donnelly et al. (2006) review modelling approaches for coastal overwash. One of the simplest equations for the calculation of overtopping/overwashing sediment transport per unit length of beach, *q<sub>s,ot</sub>*, is that used by Tanaka et al. (2002) which takes the form:
+We apply a simple approach to calculating the sediment transport rate due to overtopping/overwashing based on work by Tanaka et al. (2002) and discussed by Donnelly et al. (2006). This calculates overtopping/overwashing transport rate per unit length of beach, *q<sub>s,ot</sub>* as a function of overtopping potential, *OP*:
 
 ![Q_{s,ot}=\alpha(OP)^n](https://latex.codecogs.com/gif.latex?Q_{s,ow}=\alpha(OP)^n)
 
 Where *&alpha;* and *n* are empirical parameters (physical parameters `OT_coef` and `OT_exp` respectively in the model inputs). Suggested values for these coefficients (for sandy barriers) are *&alpha;* = 0.5 and *n* = 2 (Donnelly et al. 2006, Tominaga and Sakuma 1971).
 
-Whilst this approach was developed for sandy barriers it seems to have some efficacy for gravel barriers, for example applying the equation to the experimental data of Matias et al. (2012), using *n* = 2 and various values of *&alpha;* gives:
+Whilst this approach was developed for sandy barriers it seems to have some efficacy for gravel barriers, although with a lower *&alpha;* coefficient. For example applying the equation to the experimental data of Matias et al. (2012), using *n* = 2 and various values of *&alpha;* gives:
 
 [[images/MatiasOverwashRateGraph.png]]
-*Original plot copied from Matias et al. (2012) and overplotted with calculated overwash rates based on the above equation.*
+***Figure: Comparison of experimentally observed overwash rates with rates estimated using equation.** Original plot copied from Matias et al. (2012) and overplotted with calculated overwash rates based on the above equation.*
+
+## Partitioning overtopping and overwashing
+
+## Morphological updating
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246

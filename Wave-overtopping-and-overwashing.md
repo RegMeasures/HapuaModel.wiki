@@ -22,9 +22,9 @@ Where:
 
 ## Sediment transport rates due to overtopping/overwashing
 
-We apply a simple approach to calculating the sediment transport rate due to overtopping/overwashing based on work by Tanaka et al. (2002) and discussed by Donnelly et al. (2006). This calculates overtopping/overwashing transport rate per unit length of beach, *q<sub>s,ot</sub>* as a function of overtopping potential, *OP*:
+We apply a simple approach to calculating the sediment transport rate due to overtopping/overwashing based on work by Tanaka et al. (2002) and discussed by Donnelly et al. (2006). This calculates overtopping/overwashing transport rate per unit length of beach, *q<sub>s,ow</sub>* as a function of overtopping potential, *OP*:
 
-![Q_{s,ot}=\alpha(OP)^n](https://latex.codecogs.com/gif.latex?Q_{s,ow}=\alpha(OP)^n)
+![q_{s,ow}=\alpha(OP)^n](https://latex.codecogs.com/gif.latex?q_{s,ow}=\alpha(OP)^n)
 
 Where *&alpha;* and *n* are empirical parameters (physical parameters `OT_coef` and `OT_exp` respectively in the model inputs). Suggested values for these coefficients (for sandy barriers) are *&alpha;* = 0.5 and *n* = 2 (Donnelly et al. 2006, Tominaga and Sakuma 1971).
 
@@ -42,7 +42,20 @@ HapuaMod tracks the horizontal position of the barrier as well as its crest heig
 |:--:|
 |*Lorenzo-Trueba and Ashton deficit volume approach to calculating overwashing/overtopping (Fig 4, Lorenzo-Trueba and Ashton 2014)*|
 
-Whilst this approach would be straightforward to implement it means the partitioning would be solely a function of barrier geometry, rather than the wave properties. This is appropriate for the long timescales of shoreline evolution which are simulated by Lorenzo-Trueba and Ashton (2014). We prefer to use an approach based on the overtopping potential as observations indicate that overtopping potential is a good indicator of the likelihood of overwashing vs overtopping (Matias et al 2012), which is consistent with our observations of the Hurunui Hāpua (Measures et al, submitted).
+Whilst this approach would be straightforward to implement it means the partitioning would be solely a function of barrier geometry, rather than the wave properties. This is appropriate for the long timescales of shoreline evolution which are simulated by Lorenzo-Trueba and Ashton (2014). We prefer to use an approach based on the overtopping potential as observations indicate that overtopping potential is a good indicator of the likelihood of overwashing vs overtopping (Matias et al. 2012), which is consistent with our observations of the Hurunui Hāpua (Measures et al, submitted). Based on experimental data Matias et al. (2012) found that: 
+> For *OP*<0.5 m, overtopping (80%) is more likely than overwashing (20%), while the reverse is true for *OP*>0.5 m (24% overtopping and 76% overwashing).
+
+However, early attempts to partition overtopping and overwashing fluxes in HapuaMod based solely on overwash potential did not work well and it became apparent that barrier geometry must also have a role. Intuitively a wide barrier must experience less overwashing and more overtopping. Given that the experiments analysed by Matias et al. (2012) used an approximately 10 m wide barrier it can be assumed that their 0.5m *OP* threshold for overwashing>overtopping applies to barriers of this width. The partitioning approach adopted for HapuaMod is given by:
+
+![\lambda=(OP-0.5)(\frac{10}{W_{barrier}})](https://latex.codecogs.com/gif.latex?\lambda=(OP-0.5)(\frac{10}{W_{barrier}}))
+
+Where *&lambda;* is the proportion of *q<sub>s,ow</sub>* deposited on the barrier backshore (overwashing) and (1-*&lambda;*) is the proportion of *q<sub>s,ow</sub>* deposited on the barrier top (overtopping). All cross-shore transport is taken from the shore face.
+
+## Limitations
+The simplified approach to calculating cross-shore sediment transport in HapuaMod has several limitations including:
+* No onshore/offshore sediment movement.
+* Constant shoreface slope/shape - the shoreface shape does not evolve in response to storms.
+* No crest lowering during severe overwashing.
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246

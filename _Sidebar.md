@@ -5,7 +5,7 @@
   * [Overview](Overview)
   * [1D river hydrodynamics and morphology](1D-river-hydrodynamics-and-morphodynamics)
   * [1-Line shoreline model](1-line-shoreline-model)
-  * [Wave overtopping/overwashing](Wave-overtopping-and-overwashing)
+  * [Wave overtopping and overwashing](Wave-overtopping-and-overwashing)
   * Inter-model connectivity
   * [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
 * How to run the model

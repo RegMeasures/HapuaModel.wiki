@@ -9,9 +9,9 @@
   * [Wave overtopping and overwashing](Wave-overtopping-and-overwashing)
   * Inter-model connectivity
   * [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
-* How to run the model
+* How to run HapuaMod
   * Model configuration
-  * Running the model
+  * [Running models](Running-models)
   * Model outputs
 * Model development
   * [Introduction to using the GitHub repository](Introduction-to-using-the-GitHub-repository)

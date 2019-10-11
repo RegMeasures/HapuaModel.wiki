@@ -17,9 +17,9 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 5. Inter-model connectivity
 6. [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
 
-## How to run the model
+## How to run HapuaMod
 1. Model configuration
-2. Running the model
+2. [Running models](Running-models)
 3. Model outputs
 
 ## Model development

@@ -12,6 +12,7 @@
 * How to run HapuaMod
   * Model configuration
   * [Running models](Running-models)
+  * [Animating results](Animating-results)
   * Model outputs
 * Model development
   * [Introduction to using the HapuaMod GitHub repository](Introduction-to-using-the-HapuaMod-GitHub-repository)

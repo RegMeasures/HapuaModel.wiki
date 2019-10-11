@@ -1,4 +1,4 @@
-* [Wiki home](..)
+* [Wiki home](wiki)
 * Model download/setup
   * Cloning the model from Github
   * Setting up the python environment
@@ -14,6 +14,6 @@
   * [Running models](Running-models)
   * Model outputs
 * Model development
-  * [Introduction to using the GitHub repository](Introduction-to-using-the-GitHub-repository)
+  * [Introduction to using the HapuaMod GitHub repository](Introduction-to-using-the-HapuaMod-GitHub-repository)
   * [Directory structure](Directory-structure)
   * [Automated testing](Automated-testing)

@@ -20,8 +20,8 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 ## How to run HapuaMod
 1. Model configuration
 2. [Running models](Running-models)
-3. [Animating results](Animating-results)
-4. Model outputs
+3. Model outputs
+4. [Animating results](Animating-results)
 
 ## Model development
 1. [Introduction to using the HapuaMod GitHub repository](Introduction-to-using-the-HapuaMod-GitHub-repository)

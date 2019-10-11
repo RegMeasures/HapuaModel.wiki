@@ -1,4 +1,4 @@
-* [Wiki home](wiki)
+* [Wiki home](.)
 * Model download/setup
   * Cloning the model from Github
   * Setting up the python environment

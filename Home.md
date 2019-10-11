@@ -23,6 +23,6 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 3. Model outputs
 
 ## Model development
-1. [Introduction to using the GitHub repository](Introduction-to-using-the-GitHub-repository)
+1. [Introduction to using the HapuaMod GitHub repository](Introduction-to-using-the-HapuaMod-GitHub-repository)
 2. [Directory structure](Directory-structure)
 3. [Automated testing](Automated-testing)

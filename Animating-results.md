@@ -15,8 +15,19 @@ python -m hapuamod.animate ModelOutputFile.nc MovieFileToCreate.mp4 -s 100 -e 50
 Or in python:
 ```
 from hapuamod.animate import main as animate
-animate('ModelOutputFile.nc', 'MovieFileToCreate.mp4', 100, 500)
+animate('ModelOutputFile.nc', 'MovieFileToCreate.mp4', StartTimestep=100, EndTimestep=500)
 ```
+
+The available options are:
+
+| Parameter name | Commandline shortcut |                  Purpose                          |
+|:--------------:|:--------------------:|:------------------------------------------------- |
+| StartTimestep  | -s                   | First output timestep to animate |
+| EndTimestep    | -e                   | Last output timestep to animate |
+| ResampleInt    | -r                   | Output timestep resampling interval, for example a value of 3 would animate every third output timestep |
+| FrameRate      | -f                   | Frames rate (frames/s) for output animation |
+| AreaOfInterest | -a                   | Area to zoom plot to. Specified in model co-ordinates: Xmin, Xmax, Ymin, Ymax (if running from commandline these should be given as four consecutive inputs, if in python a four parameter tuple) |
+
 ## Help
 To see a full list of optional inputs access the function help:
 ```

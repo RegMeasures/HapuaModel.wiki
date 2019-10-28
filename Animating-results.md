@@ -8,7 +8,7 @@ from hapuamod.animate import main as animate
 animate('ModelOutputFile.nc', 'MovieFileToCreate.mp4')
 ```
 ## Optional inputs
-Optional inputs can be used to specify the start and end timestep for the animation in output timesteps (the default is to animate the whole duration stored in the netCDF file). For example if you wanted to animate from output time 100 to 500 the commandline call would be: 
+Optional inputs can be used to do things such as specify the start and end timestep for the animation in output timesteps (the default is to animate the whole duration stored in the netCDF file). For example if you wanted to animate from output time 100 to 500 the commandline call would be: 
 ```
 python -m hapuamod.animate ModelOutputFile.nc MovieFileToCreate.mp4 -s 100 -e 500
 ```
@@ -18,7 +18,7 @@ from hapuamod.animate import main as animate
 animate('ModelOutputFile.nc', 'MovieFileToCreate.mp4', StartTimestep=100, EndTimestep=500)
 ```
 
-The available options are:
+The full list of available options are:
 
 | Parameter name | Commandline shortcut |                  Purpose                          | Default |
 |:--------------:|:--------------------:|:------------------------------------------------- |:-------:|

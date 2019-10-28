@@ -27,6 +27,7 @@ The available options are:
 | ResampleInt    | -r                   | Output timestep resampling interval, for example a value of 3 would animate every third output timestep | 1 |
 | FrameRate      | -f                   | Frames rate (frames/s) for output animation | 5 |
 | AreaOfInterest | -a                   | Area to zoom plot to. Specified in model co-ordinates: Xmin, Xmax, Ymin, Ymax (if running from commandline these should be given as four consecutive inputs, if in python a four parameter tuple) | N/A |
+| TransectX      | -t                   | Option to animate transect at specific X co-ordinate instead of map view | N/A |
 
 ## Help
 To see a full list of optional inputs access the function help:

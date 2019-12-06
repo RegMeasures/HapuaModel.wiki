@@ -1,6 +1,5 @@
-Model inputs are specified in a main configuration (config) file, which may include links to additional data files for example shapefiles specifying positional input data in real world coordinate systems or CSV files of boundary condition timeseries data. Below the input parameters and options available in the configuration file are explained, followed by some details of additional data files.
+Model inputs are specified in a main configuration (config) file, which may include links to additional data files for example shapefiles specifying positional input data in real world coordinate systems or CSV files of boundary condition timeseries data. Below the input parameters and options available in the configuration file are explained along with details of required additional data files.
 
-## Model config file
 The model config file is a ASCII formatted text file with extension *.cnf. The file is broken into several sections, each of which contains several keyword identified inputs. Comments are optional and preceded by a `#`, blank lines can be included as desired. The order of sections and keywords is not important, but keywords must be in the correct section. Input values are either numeric or strings, depending on the keyword. If string inputs include spaces they must be encapsulated in quotes. For example:
 ``` 
 [Section1Name]
@@ -15,170 +14,223 @@ AKeywordInSection2 = 'A long string input with spaces encapsulated in quotes'
 
 The various sections and keywords are listed below:
 
-### `[BoundaryConditions]`
-#### `RiverFlow`
+## `[BoundaryConditions]`
+### `RiverFlow`
 `RiverFlow = LagoonInflow.csv`
 
-#### `WaveConditions`
+### `WaveConditions`
 `WaveConditions = WaveData.csv`
 
-#### `SeaLevel`
+### `SeaLevel`
 `SeaLevel = SeaLevel.csv`
 
-### `[SpatialInputs]`
-#### `Shoreline`
+## `[SpatialInputs]`
+### `Shoreline`
 Filename of a polyline shapefile specifying shoreline initial position e.g.
 `Shoreline = HurunuiShoreline.shp`
 
-#### `RiverLocation`
+### `RiverLocation`
 Filename of a point shapefile specifying the location the river flows into lagoon e.g.
 `RiverLocation = RiverInflow.shp`
 
-#### `BarrierBackshore`
+### `BarrierBackshore`
 Filename of a polyline shapefile specifying the location of the barrier backshore (seaward edge of lagoon) e.g.
 `BarrierBackshore = LagoonPolyline.shp`
 
-#### `CliffToe`
+### `CliffToe`
 cliff toe line (polyline extending over full model domain, even river!)
 `CliffToe = CliffPolyline.shp`
 
-#### `OutletLocation`
+### `OutletLocation`
 Initial outlet position (polyline shapefile of outlet centerline)
 `OutletLocation = InitialOutlet.shp`
 
-### `[InitialConditions]`
-#### `OutletWidth `
+## `[InitialConditions]`
+### `OutletWidth `
 Initial outlet width [m] e.g.
 `OutletWidth = 35`
 
-#### `OutletBed `
+### `OutletBed `
 Initial bed level of the seaward end of the outlet channel e.g.
 `OutletBed = -1.0`
 
-#### `LagoonBed `
+### `LagoonBed `
 Lagoon bed elevation [m] e.g.
 `LagoonBed = -1.0`
 
-#### `BarrierElev `
+### `BarrierElev `
 Barrier crest height [m] e.g.
 `BarrierElev = 3.0`
 
-### `[Time]
-#### `StartTime`
-Simulation start date specified as a string in the format `d mmm yyyy` e.g.
+## `[Time]`
+### `StartTime`
+Simulation start date (specified as a string in the format `d mmm yyyy`) e.g.
 `StartTime = '1 Jul 2015'`
 
-#### `EndTime`
+### `EndTime`
 Simulation end date e.g.
 `EndTime = '30 Jun 2016'`
 
-#### `HydDt`
+### `HydDt`
 Hydraulic Timestep [s] e.g.
 `HydDt = 5`
 
-#### `MorDt`
+### `MorDt`
 Morphology Timestep [s] e.g.
 `MorDt = 900`
 
-### `[PhysicalParameters]`
-#### ``
-# K coefficient for longshore transport calculation (non-dimensional)
-Kcoef = 0.03
+## `[PhysicalParameters]`
+### `Kcoef`
+K coefficient for longshore transport calculation (non-dimensional)
+`Kcoef = 0.03`
 
-#### ``
-# Sediment density [kg/m^3]
-RhoSed = 2650
+### `RhoSed`
+Sediment density [kg/m^3]
+`RhoSed = 2650`
 
-#### ``
-# Seawater density [kg/m^3]
-RhoSea = 1025
+### `RhoSea`
+Seawater density [kg/m^3]
+`RhoSea = 1025`
 
-#### ``
+### `RhoRiv`
 River water density [kg/m^3]
-RhoRiv = 1000
+`RhoRiv = 1000`
 
-#### ``
+### `VoidRatio`
 Sediment void ratio
-VoidRatio = 0.4
+`VoidRatio = 0.4`
 
-#### ``
+### `Gravity`
 Gravity [m/s^2]
-Gravity = 9.81
+`Gravity = 9.81`
 
-#### ``
+### `GammaRatio`
 Ratio of water depth at breakpoint to breaking wave height 
 (WaveHeightAtBreaking = GammaRatio x WaterDepthAtBreakPoint)
-GammaRatio = 0.5
+`GammaRatio = 0.5`
 
-#### ``
+### `WaveDataDepth`
 Depth of output point for wave model data given in WaveConditions file [m]
-WaveDataDepth = 10.0
+`WaveDataDepth = 10.0`
 
-#### ``Closure depth for single line shoreline model [m]
-ClosureDepth = 5.0
-# Beach shoreface slope for runup calculation [m/m]
-BeachSlope = 0.13
-# River bed slope upstream of lagoon [m/m]
-RiverSlope = 0.003
-# Grain size for fluvial sediment transport [m]
-GrainSize = 0.032
-# Critical shields stress for initiation of bedload transport
-CritShieldsStress = 0.03
-# Upstream river length to simulate [m]
-UpstreamLength = 1000
-# River width upstream of hapua [m]
-RiverWidth = 100
-# Fluvial hydraulic roughness (Manning's n) [m^(-1/3).s]
-RoughnessManning = 0.03
-# Width-Depth ratio of eroding channel [dimensionless]
-WidthDepthRatio = 30
-# Elevation of top of lagoon backshore [m]
-BackshoreElev = 30
-# Maximum elevation of the downstream end of the outlet channel [m] 
-# This elevation is applied downstream of the last real outlet channel 
-# cross-section and should be below the minimum sea level.
-MaxOutletElev = -2.0
-# Overtopping coefficient - controls magnitude of overtopping sediment flux [s^-1]
-OT_coef = 0.0002
-# Overtopping exponent (recommended value = 2)
-OT_exp = 2
-# Overwash proportion coefficient
-OwProp_coef = 10
-# Minimum overtopping potential for overwash to initiate
-MinOpForOw = 0.0
-# Crest height and width of 'new' barrier created by longshore transport across river mouth [m]
-BeachTopElev = 2
-SpitWidth = 10
-# Threshold width for setting outlet channel to closed [m]
-MinOutletWidth = 1.0
+### `ClosureDepth`
+Closure depth for single line shoreline model [m]
+`ClosureDepth = 5.0`
 
-### `[NumericalParameters]
-# Alongshore discretisation resolution (transect spacing) [m]
-AlongShoreDx = 20
-# Momentum (Boussinesq) coefficient (generally in the range 1 to 1.05) 
-# Can be set to zero to ignore the convective acceleration term of the momentum
-# equation if desired!
-Beta = 0
-# Temporal weighting factor for implicit Preissmann scheme 
-Theta = 0.7
-# Spatial weighting coefficient for bedload transport (0.5=central, 0-0.5=partial upwinding)
-Psi = 0.4
-# Error tolerance for implicit solution to unsteady river hydraulics [m and m/s]
-ErrTol = 0.001
-# Maximum iterations for implicit solution to unsteady river hydraulics
-MaxIt = 30
-# Warning tolerance for change in water level/velocity within a single iteration of the hydrodynamic solution [m and m/s]
-WarnTol = 0.1
+### `BeachSlope`
+Beach shoreface slope for runup calculation [m/m]
+`BeachSlope = 0.13`
 
-### `[OutputOptions]
-# filename of the netCDF file which outputs will be written to
-OutFile = 'HurunuiModelOutputs.nc'
-# Interval to save data to netCDF file [s]
-OutInt = 3600
-# Interval at which progress will be logged to console/logfile during simulation [s]
-LogInt = 3600
-# Interval to update plots (zero means no plotting will occur) [s]
-PlotInt = 7200
+### `RiverSlope`
+River bed slope upstream of lagoon [m/m]
+`RiverSlope = 0.003`
 
+### `GrainSize`
+Median grain size for fluvial sediment transport (D50) [m]
+`GrainSize = 0.032`
 
+### `CritShieldsStress`
+Critical shields stress for initiation of bedload transport
+`CritShieldsStress = 0.03`
 
+### `UpstreamLength`
+Upstream river length to simulate [m]
+`UpstreamLength = 1000`
+
+### `RiverWidth`
+River width upstream of hapua [m]
+`RiverWidth = 100`
+
+### `RoughnessManning`
+Fluvial hydraulic roughness (Manning's n) [m^(-1/3).s]
+`RoughnessManning = 0.03`
+
+### `WidthDepthRatio`
+Width-Depth ratio of eroding channel [dimensionless]
+`WidthDepthRatio` = 30
+
+### `BackshoreElev`
+Elevation of top of lagoon backshore [m]
+`BackshoreElev = 30`
+
+### `MaxOutletElev`
+Maximum elevation of the downstream end of the outlet channel [m] 
+This elevation is applied downstream of the last real outlet channel 
+cross-section and should be below the minimum sea level.
+`MaxOutletElev = -2.0`
+
+### `OT_coef`
+Overtopping coefficient - controls magnitude of overtopping sediment flux [s^-1]
+`OT_coef = 0.0002`
+
+### `OT_exp`
+Overtopping exponent (recommended value = 2)
+`OT_exp = 2`
+
+### `OwProp_coef`
+Overwash proportion coefficient
+`OwProp_coef = 10`
+
+### `MinOpForOw`
+Minimum overtopping potential for overwash to initiate
+`MinOpForOw = 0.0`
+
+### `BeachTopElev`
+Crest height of 'new' barrier created by longshore transport across river mouth [m]
+`BeachTopElev = 2`
+
+### `SpitWidth`
+Crest width of 'new' barrier created by longshore transport across river mouth [m]
+`SpitWidth = 10`
+
+### `MinOutletWidth`
+Threshold width for setting outlet channel to closed [m]
+`MinOutletWidth = 1.0`
+
+## `[NumericalParameters]`
+### `AlongShoreDx`
+Alongshore discretisation resolution (transect spacing) [m]
+`AlongShoreDx = 20`
+
+### `Beta`
+Momentum (Boussinesq) coefficient (generally in the range 1 to 1.05) 
+Can be set to zero to ignore the convective acceleration term of the momentum
+equation if desired!
+`Beta = 0`
+
+### `Theta`
+Temporal weighting factor for implicit Preissmann scheme 
+`Theta = 0.7`
+
+### `Psi`
+Spatial weighting coefficient for bedload transport (0.5=central, 0-0.5=partial upwinding)
+`Psi = 0.4`
+
+### `ErrTol`
+Error tolerance for implicit solution to unsteady river hydraulics [m and m/s]
+`ErrTol = 0.001`
+
+### `MaxIt `
+Maximum iterations for implicit solution to unsteady river hydraulics
+`MaxIt = 30`
+
+### `WarnTol`
+Warning tolerance for change in water level/velocity within a single iteration of the hydrodynamic solution [m and m/s]
+`WarnTol = 0.1`
+
+## `[OutputOptions]`
+### `OutFile`
+filename of the netCDF file which outputs will be written to
+`OutFile = 'HurunuiModelOutputs.nc'`
+
+### `OutInt`
+Interval to save data to netCDF file [s]
+`OutInt = 3600`
+
+### `LogInt`
+Interval at which progress will be logged to console/logfile during simulation [s]
+`LogInt = 3600`
+
+### `PlotInt`
+Interval to update plots (zero means no plotting will occur) [s]
+`PlotInt = 7200`

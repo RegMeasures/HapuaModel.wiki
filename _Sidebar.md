@@ -10,7 +10,7 @@
   * Inter-model connectivity
   * [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
 * How to run HapuaMod
-  * Model configuration
+  * [Model configuration](Model-configuration)
   * [Running models](Running-models)
   * Model outputs
   * [Animating results](Animating-results)

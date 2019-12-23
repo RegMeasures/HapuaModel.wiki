@@ -1,7 +1,7 @@
 ## Introduction
 Hāpua are a type of non-estuarine river mouth lagoon, common in New Zealand, which form where gravel-bed rivers emerge onto high wave energy micro/meso-tidal coasts. Hāpua are separated from the ocean by a mixed sand and gravel beach barrier, through which a highly dynamic outlet channel generally flows. Hāpua outlet channel rapidly change in length, width and position in response to sediment transport by fluvial flows and waves. 
 
-HapuaMod is a morphodynamic model of hāpua evolution. The model is driven by timeseries inputs of river flow, wave conditions and sea level (i.e. tides).
+HapuaMod is a morphodynamic model of hāpua evolution. The model is driven by timeseries inputs of river flow, wave conditions and sea level (i.e. tides). HapuaMod was developed following research to develop a conceptual model of hāpua behaviour based on monitoring of the Hurunui hāpua in North Canterbury, New Zealand, described by [Measures et al. (2020)](https://doi.org/10.1016/j.margeo.2019.106082).
 
 HapuaMod is being developed by Richard Measures, as part of PhD research funded by [NIWA](https://www.niwa.co.nz/)'s [Environmental Flows research program](https://www.niwa.co.nz/freshwater-and-estuaries/programme-overview/environmental-flows).
 

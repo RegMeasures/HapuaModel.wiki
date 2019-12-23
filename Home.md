@@ -7,7 +7,7 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 
 ## Model download/setup
 1. Cloning the model from Github
-2. Setting up the python environment
+2. [Requirements (dependencies)](Requirements-(dependencies))
 
 ## How the model works
 1. [Overview](Overview)

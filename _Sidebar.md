@@ -1,7 +1,7 @@
 * [Wiki home](.)
 * Model download/setup
   * Cloning the model from Github
-  * Setting up the python environment
+  * [Requirements (dependencies)](Requirements-(dependencies))
 * How the model works
   * [Overview](Overview)
   * [1D river hydrodynamics and morphology](1D-river-hydrodynamics-and-morphodynamics)

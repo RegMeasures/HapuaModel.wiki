@@ -1,4 +1,4 @@
-HapuaMod runs in **python 3.** utilising several python packages which must be available in the python environment for the model to function:
+HapuaMod runs in **python 3.* ** utilising several python packages which must be available in the python environment for the model to function:
 * **argparse** - for parsing commandline arguments
 * **configobj** - for handling the input parameter config file
 * **logging** - for diagnostics

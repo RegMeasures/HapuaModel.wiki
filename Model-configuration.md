@@ -16,13 +16,79 @@ The various sections and keywords are listed below:
 
 ## `[BoundaryConditions]`
 ### `RiverFlow`
-`RiverFlow = LagoonInflow.csv`
+River flow timeseries input. Either: 
+* filename/path of input csv file, e.g. `RiverFlow = LagoonInflow.csv`, or
+* keyword `shotnoise` to use a synthetic shotnoise flow hydrograph (requires the additional section `[[ShotnoiseHydrographParameters]]`), i.e. `RiverFlow = shotnoise`.
 
 ### `WaveConditions`
-`WaveConditions = WaveData.csv`
+Wave conditions timeseries (filename/path of input csv file), e.g. `WaveConditions = WaveData.csv`
 
 ### `SeaLevel`
-`SeaLevel = SeaLevel.csv`
+Sea level timeseries input. Either:
+* filename/path of input csv file, e.g. `SeaLevel = SeaLevel.csv`, or
+* keyword `harmonic` to use a harmonic tidal boundary (requires the additional section `[[HarmonicTideParameters]]`, i.e. `SeaLevel = harmonic`
+
+### `[[ShotnoiseHydrographParameters]]`
+Input parameters to the shot-noise hydrograph generator. This sub-section to `[BoundaryConditions]` is only required/used if `RiverFlow = shotnoise`
+
+#### `MeanDaysBetweenEvents`
+Mean time between flow increase events [days] e.g.
+`MeanDaysBetweenEvents = 15`
+
+#### `MeanEventIncrease `
+Mean flow increase associated with each 'event' [m3/s] e.g.
+`MeanEventIncrease = 100`
+
+#### `FastDecayRate`
+Fast flow (runoff) decay rate between events [/day] e.g.
+`FastDecayRate = 0.3`
+
+#### `SlowDecayRate`
+Slow flow (baseflow) decay rate between events [/day] e.g.
+`SlowDecayRate = 0.015`
+
+#### `FastFlowProp`
+Proportion of event flow which is classified as fast flow e.g.
+`FastFlowProp = 0.9`
+
+#### `RisingLimbTime`
+Time for flow to rise prior to event peak [days] e.g.
+`RisingLimbTime = 1.0`
+
+#### `HydrographDt`
+Discretisation interval for generated flow timeseries [mins] (optional, default=60) e.g.
+`HydrographDt = 60`
+
+#### `RandomSeed`
+Optional seed value to initialise random number generator [integer] e.g
+`RandomSeed = 1`
+
+### `[[HarmonicTideParameters]]``
+Input parameters to the harmonic tide generator. Only required if `SeaLevel = harmonic`.
+
+#### `MeanSeaLevel`
+Mean sea level for generated harmonic tidal boundary [m]. Optional parameter, default = 0. E.g.
+`MeanSeaLevel = 0`
+
+#### `TidalRange`
+Tidal range for generated harmonic tidal boundary [m] e.g.
+`TidalRange = 1.44`
+
+#### `SeaLevelDt`
+Discretisation interval for generated tidal timeseries [mins] (optional, default=60) E.g.
+`SeaLevelDt = 30`
+
+## `[HotStart]`
+Optional section which can be used to 'hotstart' a model from the outputs of a previous run.
+Note that if this section is provided then SpatialInputs and InitialConditions are ignored.
+### `InitialConditionsNetCDF`
+NetCDF file from previous model run to use for initial conditions e.g.
+`InitialConditionsNetCDF = ..\ModelOutputs.nc`
+
+### `HotStartTime`
+Date and time from specified hotstart file to use as initial conditions for new simulation
+(specified as a string in the format `d mmm yyyy`) e.g.
+`HotStartTime = '19 Aug 2015 00:00'`
 
 ## `[SpatialInputs]`
 ### `Shoreline`

@@ -63,7 +63,7 @@ Discretisation interval for generated flow timeseries [mins] (optional, default=
 Optional seed value to initialise random number generator [integer] e.g
 `RandomSeed = 1`
 
-### `[[HarmonicTideParameters]]``
+### `[[HarmonicTideParameters]]`
 Input parameters to the harmonic tide generator. Only required if `SeaLevel = harmonic`.
 
 #### `MeanSeaLevel`

@@ -13,245 +13,93 @@ AKeywordInSection2 = 'A long string input with spaces encapsulated in quotes'
 ```
 
 The various sections and keywords are listed below:
-
 ## `[BoundaryConditions]`
-### `RiverFlow`
-River flow timeseries input. Either: 
-* filename/path of input csv file, e.g. `RiverFlow = LagoonInflow.csv`, or
-* keyword `shotnoise` to use a synthetic shotnoise flow hydrograph (requires the additional section `[[ShotnoiseHydrographParameters]]`), i.e. `RiverFlow = shotnoise`.
 
-### `WaveConditions`
-Wave conditions timeseries (filename/path of input csv file), e.g. `WaveConditions = WaveData.csv`
-
-### `SeaLevel`
-Sea level timeseries input. Either:
-* filename/path of input csv file, e.g. `SeaLevel = SeaLevel.csv`, or
-* keyword `harmonic` to use a harmonic tidal boundary (requires the additional section `[[HarmonicTideParameters]]`, i.e. `SeaLevel = harmonic`
-
-### `[[ShotnoiseHydrographParameters]]`
-Input parameters to the shot-noise hydrograph generator. This sub-section to `[BoundaryConditions]` is only required/used if `RiverFlow = shotnoise`
-
-#### `MeanDaysBetweenEvents`
-Mean time between flow increase events [days] e.g.
-`MeanDaysBetweenEvents = 15`
-
-#### `MeanEventIncrease `
-Mean flow increase associated with each 'event' [m3/s] e.g.
-`MeanEventIncrease = 100`
-
-#### `FastDecayRate`
-Fast flow (runoff) decay rate between events [/day] e.g.
-`FastDecayRate = 0.3`
-
-#### `SlowDecayRate`
-Slow flow (baseflow) decay rate between events [/day] e.g.
-`SlowDecayRate = 0.015`
-
-#### `FastFlowProp`
-Proportion of event flow which is classified as fast flow e.g.
-`FastFlowProp = 0.9`
-
-#### `RisingLimbTime`
-Time for flow to rise prior to event peak [days] e.g.
-`RisingLimbTime = 1.0`
-
-#### `HydrographDt`
-Discretisation interval for generated flow timeseries [mins] (optional, default=60) e.g.
-`HydrographDt = 60`
-
-#### `RandomSeed`
-Optional seed value to initialise random number generator [integer] e.g
-`RandomSeed = 1`
-
-### `[[HarmonicTideParameters]]`
-Input parameters to the harmonic tide generator. Only required if `SeaLevel = harmonic`.
-
-#### `MeanSeaLevel`
-Mean sea level for generated harmonic tidal boundary [m]. Optional parameter, default = 0. E.g.
-`MeanSeaLevel = 0`
-
-#### `TidalRange`
-Tidal range for generated harmonic tidal boundary [m] e.g.
-`TidalRange = 1.44`
-
-#### `SeaLevelDt`
-Discretisation interval for generated tidal timeseries [mins] (optional, default=60) E.g.
-`SeaLevelDt = 30`
+| Keyword | Description |
+| ------- | ----------- |
+| `RiverFlow` | River flow timeseries input. Either: filename/path of input csv file, e.g. `RiverFlow = LagoonInflow.csv`, or keyword `shotnoise` to use a synthetic shotnoise flow hydrograph (requires the additional section `[[ShotnoiseHydrographParameters]]`), i.e. `RiverFlow = shotnoise`. |
+| `WaveConditions` | Wave conditions timeseries (filename/path of input csv file), e.g. `WaveConditions = WaveData.csv` |
+| `SeaLevel`| Sea level timeseries input. Either: filename/path of input csv file, e.g. `SeaLevel = SeaLevel.csv`, or keyword `harmonic` to use a harmonic tidal boundary (requires the additional section `[[HarmonicTideParameters]]`, i.e. `SeaLevel = harmonic` |
+| `[[ShotnoiseHydrographParameters]]` | Input parameters to the shot-noise hydrograph generator. This sub-section to `[BoundaryConditions]` is only required/used if `RiverFlow = shotnoise` |
+| `MeanDaysBetweenEvents` | Mean time between flow increase events [days] e.g. `MeanDaysBetweenEvents = 15` |
+| `MeanEventIncrease ` | Mean flow increase associated with each 'event' [m3/s] e.g. `MeanEventIncrease = 100` |
+| `FastDecayRate` | Fast flow (runoff) decay rate between events [/day] e.g. `FastDecayRate = 0.3` |
+| `SlowDecayRate` | Slow flow (baseflow) decay rate between events [/day] e.g. `SlowDecayRate = 0.015` |
+| `FastFlowProp` | Proportion of event flow which is classified as fast flow e.g. `FastFlowProp = 0.9` |
+| `RisingLimbTime` | Time for flow to rise prior to event peak [days] e.g. `RisingLimbTime = 1.0` |
+| `HydrographDt` | Discretisation interval for generated flow timeseries [mins] (optional, default=60) e.g. `HydrographDt = 60` |
+| `RandomSeed` | Optional seed value to initialise random number generator [integer] e.g `RandomSeed = 1` |
+| `[[HarmonicTideParameters]]` | Input parameters to the harmonic tide generator. Only required if `SeaLevel = harmonic`. |
+| `MeanSeaLevel` | Mean sea level for generated harmonic tidal boundary [m]. Optional parameter, default = 0. E.g. `MeanSeaLevel = 0` |
+| `TidalRange` | Tidal range for generated harmonic tidal boundary [m] e.g. `TidalRange = 1.44` |
+| `SeaLevelDt` | Discretisation interval for generated tidal timeseries [mins] (optional, default=60) E.g. `SeaLevelDt = 30` |
 
 ## `[HotStart]`
 Optional section which can be used to 'hotstart' a model from the outputs of a previous run.
 Note that if this section is provided then SpatialInputs and InitialConditions are ignored.
-### `InitialConditionsNetCDF`
-NetCDF file from previous model run to use for initial conditions e.g.
-`InitialConditionsNetCDF = ..\ModelOutputs.nc`
 
-### `HotStartTime`
-Date and time from specified hotstart file to use as initial conditions for new simulation
-(specified as a string in the format `d mmm yyyy`) e.g.
-`HotStartTime = '19 Aug 2015 00:00'`
+| Keyword | Description |
+| ------- | ----------- |
+| `InitialConditionsNetCDF` | NetCDF file from previous model run to use for initial conditions e.g. `InitialConditionsNetCDF = ..\ModelOutputs.nc` |
+| `HotStartTime` | Date and time from specified hotstart file to use as initial conditions for new simulation (specified as a string in the format `d mmm yyyy`) e.g. `HotStartTime = '19 Aug 2015 00:00'` |
 
 ## `[SpatialInputs]`
-### `Shoreline`
-Filename of a polyline shapefile specifying shoreline initial position e.g.
-`Shoreline = HurunuiShoreline.shp`
 
-### `RiverLocation`
-Filename of a point shapefile specifying the location the river flows into lagoon e.g.
-`RiverLocation = RiverInflow.shp`
-
-### `BarrierBackshore`
-Filename of a polyline shapefile specifying the location of the barrier backshore (seaward edge of lagoon) e.g.
-`BarrierBackshore = LagoonPolyline.shp`
-
-### `CliffToe`
-cliff toe line (polyline extending over full model domain, even river!)
-`CliffToe = CliffPolyline.shp`
-
-### `OutletLocation`
-Initial outlet position (polyline shapefile of outlet centerline)
-`OutletLocation = InitialOutlet.shp`
+| Keyword | Description |
+| ------- | ----------- |
+| `Shoreline` | Filename of a polyline shapefile specifying shoreline initial position e.g. `Shoreline = HurunuiShoreline.shp` |
+| `RiverLocation` | Filename of a point shapefile specifying the location the river flows into lagoon e.g. `RiverLocation = RiverInflow.shp` |
+| `BarrierBackshore` | Filename of a polyline shapefile specifying the location of the barrier backshore (seaward edge of lagoon) e.g. `BarrierBackshore = LagoonPolyline.shp` |
+| `CliffToe` | Cliff toe line (polyline extending over full model domain, even river!) e.g. `CliffToe = CliffPolyline.shp` |
+| `OutletLocation` | Initial outlet position (polyline shapefile of outlet centerline) e.g. `OutletLocation = InitialOutlet.shp` |
 
 ## `[InitialConditions]`
-### `OutletWidth `
-Initial outlet width [m] e.g.
-`OutletWidth = 35`
 
-### `OutletBed `
-Initial bed level of the seaward end of the outlet channel e.g.
-`OutletBed = -1.0`
-
-### `LagoonBed `
-Lagoon bed elevation [m] e.g.
-`LagoonBed = -1.0`
-
-### `BarrierElev `
-Barrier crest height [m] e.g.
-`BarrierElev = 3.0`
+| Keyword | Description |
+| ------- | ----------- |
+| `OutletWidth ` | Initial outlet width [m] e.g. `OutletWidth = 35` |
+| `OutletBed ` | Initial bed level of the seaward end of the outlet channel e.g. `OutletBed = -1.0` |
+| `LagoonBed ` | Lagoon bed elevation [m] e.g. `LagoonBed = -1.0` |
+| `BarrierElev ` | Barrier crest height [m] e.g. `BarrierElev = 3.0` |
 
 ## `[Time]`
-### `StartTime`
-Simulation start date (specified as a string in the format `d mmm yyyy`) e.g.
-`StartTime = '1 Jul 2015'`
 
-### `EndTime`
-Simulation end date e.g.
-`EndTime = '30 Jun 2016'`
-
-### `HydDt`
-Hydraulic Timestep [s] e.g.
-`HydDt = 5`
-
-### `MorDt`
-Morphology Timestep [s] e.g.
-`MorDt = 900`
+| Keyword | Description |
+| ------- | ----------- |
+| `StartTime` | Simulation start date (specified as a string in the format `d mmm yyyy`) e.g. `StartTime = '1 Jul 2015'` |
+| `EndTime` | Simulation end date e.g. `EndTime = '30 Jun 2016'` |
+| `HydDt` | Hydraulic Timestep [s] e.g. `HydDt = 5` |
+| `MorDt` | Morphology Timestep [s] e.g. `MorDt = 900` |
 
 ## `[PhysicalParameters]`
-### `Kcoef`
-K coefficient for longshore transport calculation (non-dimensional)
-`Kcoef = 0.03`
-
-### `RhoSed`
-Sediment density [kg/m^3]
-`RhoSed = 2650`
-
-### `RhoSea`
-Seawater density [kg/m^3]
-`RhoSea = 1025`
-
-### `RhoRiv`
-River water density [kg/m^3]
-`RhoRiv = 1000`
-
-### `VoidRatio`
-Sediment void ratio
-`VoidRatio = 0.4`
-
-### `Gravity`
-Gravity [m/s^2]
-`Gravity = 9.81`
-
-### `GammaRatio`
-Ratio of water depth at breakpoint to breaking wave height 
-(WaveHeightAtBreaking = GammaRatio x WaterDepthAtBreakPoint)
-`GammaRatio = 0.5`
-
-### `WaveDataDepth`
-Depth of output point for wave model data given in WaveConditions file [m]
-`WaveDataDepth = 10.0`
-
-### `ClosureDepth`
-Closure depth for single line shoreline model [m]
-`ClosureDepth = 5.0`
-
-### `BeachSlope`
-Beach shoreface slope for runup calculation [m/m]
-`BeachSlope = 0.13`
-
-### `RiverSlope`
-River bed slope upstream of lagoon [m/m]
-`RiverSlope = 0.003`
-
-### `GrainSize`
-Median grain size for fluvial sediment transport (D50) [m]
-`GrainSize = 0.032`
-
-### `CritShieldsStress`
-Critical shields stress for initiation of bedload transport
-`CritShieldsStress = 0.03`
-
-### `UpstreamLength`
-Upstream river length to simulate [m]
-`UpstreamLength = 1000`
-
-### `RiverWidth`
-River width upstream of hapua [m]
-`RiverWidth = 100`
-
-### `RoughnessManning`
-Fluvial hydraulic roughness (Manning's n) [m^(-1/3).s]
-`RoughnessManning = 0.03`
-
-### `WidthDepthRatio`
-Width-Depth ratio of eroding channel [dimensionless]
-`WidthDepthRatio` = 30
-
-### `BackshoreElev`
-Elevation of top of lagoon backshore [m]
-`BackshoreElev = 30`
-
-### `MaxOutletElev`
-Maximum elevation of the downstream end of the outlet channel [m] 
-This elevation is applied downstream of the last real outlet channel 
-cross-section and should be below the minimum sea level.
-`MaxOutletElev = -2.0`
-
-### `OT_coef`
-Overtopping coefficient - controls magnitude of overtopping sediment flux [s^-1]
-`OT_coef = 0.0002`
-
-### `OT_exp`
-Overtopping exponent (recommended value = 2)
-`OT_exp = 2`
-
-### `OwProp_coef`
-Overwash proportion coefficient
-`OwProp_coef = 10`
-
-### `MinOpForOw`
-Minimum overtopping potential for overwash to initiate
-`MinOpForOw = 0.0`
-
-### `BeachTopElev`
-Crest height of 'new' barrier created by longshore transport across river mouth [m]
-`BeachTopElev = 2`
-
-### `SpitWidth`
-Crest width of 'new' barrier created by longshore transport across river mouth [m]
-`SpitWidth = 10`
-
-### `MinOutletWidth`
-Threshold width for setting outlet channel to closed [m]
-`MinOutletWidth = 1.0`
+| Keyword | Description |
+| ------- | ----------- |
+| `Kcoef` | K coefficient for longshore transport calculation (non-dimensional) e.g. `Kcoef = 0.03` |
+| `RhoSed` | Sediment density [kg/m^3] e.g. `RhoSed = 2650` |
+| `RhoSea` | Seawater density [kg/m^3] e.g. `RhoSea = 1025` |
+| `RhoRiv` | River water density [kg/m^3] e.g. `RhoRiv = 1000` |
+| `VoidRatio` | Sediment void ratio e.g. `VoidRatio = 0.4` |
+| `Gravity` | Gravity [m/s^2] e.g. `Gravity = 9.81` |
+| `GammaRatio` | Ratio of water depth at breakpoint to breaking wave height (WaveHeightAtBreaking = GammaRatio x WaterDepthAtBreakPoint) e.g. `GammaRatio = 0.5` |
+| `WaveDataDepth` | Depth of output point for wave model data given in WaveConditions file [m] e.g. `WaveDataDepth = 10.0` |
+| `ClosureDepth` | Closure depth for single line shoreline model [m] e.g. `ClosureDepth = 5.0` |
+| `BeachSlope` | Beach shoreface slope for runup calculation [m/m] e.g. `BeachSlope = 0.13` |
+| `RiverSlope` | River bed slope upstream of lagoon [m/m] e.g. `RiverSlope = 0.003` |
+| `GrainSize` | Median grain size for fluvial sediment transport (D50) [m] e.g. `GrainSize = 0.032` |
+| `CritShieldsStress` | Critical shields stress for initiation of bedload transport e.g. `CritShieldsStress = 0.03`|
+| `UpstreamLength` | Upstream river length to simulate [m] e.g. `UpstreamLength = 1000` |
+| `RiverWidth` | River width upstream of hapua [m] e.g. `RiverWidth = 100` |
+| `RoughnessManning` | Fluvial hydraulic roughness (Manning's n) [m^(-1/3).s] e.g. `RoughnessManning = 0.03` |
+| `WidthDepthRatio` | Width-Depth ratio of eroding channel [dimensionless] e.g. `WidthDepthRatio` = 30 |
+| `BackshoreElev` | Elevation of top of lagoon backshore [m] e.g. `BackshoreElev = 30` |
+| `MaxOutletElev` | Maximum elevation of the downstream end of the outlet channel [m] This elevation is applied downstream of the last real outlet channel cross-section and should be below the minimum sea level. e.g. `MaxOutletElev = -2.0` |
+| `OT_coef` | Overtopping coefficient - controls magnitude of overtopping sediment flux [s^-1] e.g. `OT_coef = 0.0002` |
+| `OT_exp` | Overtopping exponent (recommended value = 2) e.g. `OT_exp = 2` |
+| `OwProp_coef` | Overwash proportion coefficient e.g. `OwProp_coef = 10` |
+| `MinOpForOw` | Minimum overtopping potential for overwash to initiate e.g. `MinOpForOw = 0.0` |
+| `BeachTopElev` | Crest height of 'new' barrier created by longshore transport across river mouth [m] e.g. `BeachTopElev = 2` |
+| `SpitWidth` | Crest width of 'new' barrier created by longshore transport across river mouth [m] e.g. `SpitWidth = 10` |
+| `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
 
 ## `[NumericalParameters]`
 ### `AlongShoreDx`

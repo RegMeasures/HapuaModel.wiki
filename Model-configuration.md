@@ -44,6 +44,9 @@ Note that if this section is provided then SpatialInputs and InitialConditions a
 | `HotStartTime` | Date and time from specified hotstart file to use as initial conditions for new simulation (specified as a string in the format `d mmm yyyy`) e.g. `HotStartTime = '19 Aug 2015 00:00'` |
 
 ## `[SpatialInputs]`
+Parameters specifying the spatial arrangement of the lagoon at the start of the simulation. Only required if `[Hotstart]` is not provided. These can either be provided by specifying:
+* shapefiles for `Shoreline`, `RiverLocation`, `BarrierBackshore` and `CliffToe` - typically these would have been created for a specific real world location; or
+* parameters `ShorelineLengthLeft`, `ShorelineLengthRight` and `BeachWidth` to set up a simplified initial conditoin with no lagoon.
 
 | Keyword | Description |
 | ------- | ----------- |
@@ -52,8 +55,12 @@ Note that if this section is provided then SpatialInputs and InitialConditions a
 | `BarrierBackshore` | Filename of a polyline shapefile specifying the location of the barrier backshore (seaward edge of lagoon) e.g. `BarrierBackshore = LagoonPolyline.shp` |
 | `CliffToe` | Cliff toe line (polyline extending over full model domain, even river!) e.g. `CliffToe = CliffPolyline.shp` |
 | `OutletLocation` | Initial outlet position (polyline shapefile of outlet centerline) e.g. `OutletLocation = InitialOutlet.shp` |
+| `ShorelineLengthLeft` | Model domain extent to left of river centerline when looking to sea [m] e.g. `ShorelineLengthLeft = 1000` |
+| `ShorelineLengthRight` | Model domain extent to right of river centerline when looking to sea [m] e.g. `ShorelineLengthRight = 1000` |
+| `BeachWidth` | Beach width in initial condition (uniform across whole model domain, no lagoon) [m] e.g. `BeachWidth = 50` |
 
 ## `[InitialConditions]`
+Some physical parameters relating to the model initial condition. Only required if `[Hotstart]` is not provided.
 
 | Keyword | Description |
 | ------- | ----------- |

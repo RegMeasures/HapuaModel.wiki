@@ -102,49 +102,23 @@ Note that if this section is provided then SpatialInputs and InitialConditions a
 | `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
 
 ## `[NumericalParameters]`
-### `AlongShoreDx`
-Alongshore discretisation resolution (transect spacing) [m]
-`AlongShoreDx = 20`
 
-### `Beta`
-Momentum (Boussinesq) coefficient (generally in the range 1 to 1.05) 
-Can be set to zero to ignore the convective acceleration term of the momentum
-equation if desired!
-`Beta = 0`
 
-### `Theta`
-Temporal weighting factor for implicit Preissmann scheme 
-`Theta = 0.7`
-
-### `Psi`
-Spatial weighting coefficient for bedload transport (0.5=central, 0-0.5=partial upwinding)
-`Psi = 0.4`
-
-### `ErrTol`
-Error tolerance for implicit solution to unsteady river hydraulics [m and m/s]
-`ErrTol = 0.001`
-
-### `MaxIt `
-Maximum iterations for implicit solution to unsteady river hydraulics
-`MaxIt = 30`
-
-### `WarnTol`
-Warning tolerance for change in water level/velocity within a single iteration of the hydrodynamic solution [m and m/s]
-`WarnTol = 0.1`
+| Keyword | Description |
+| ------- | ----------- |
+| `AlongShoreDx` | Alongshore discretisation resolution (transect spacing) [m] e.g. `AlongShoreDx = 20` |
+| `Beta` | Momentum (Boussinesq) coefficient (generally in the range 1 to 1.05). Can be set to zero to ignore the convective acceleration term of the momentum equation if desired (for increased stability but reduced accuracy)! e.g. `Beta = 0` |
+| `Theta` | Temporal weighting factor for implicit Preissmann scheme e.g. `Theta = 0.7` |
+| `Psi` | Spatial weighting coefficient for bedload transport (0.5=central, 0-0.5=partial upwinding) e.g. `Psi = 0.4` |
+| `ErrTol` | Error tolerance for implicit solution to unsteady river hydraulics [m and m/s] e.g. `ErrTol = 0.001` |
+| `MaxIt ` | Maximum iterations for implicit solution to unsteady river hydraulics e.g. `MaxIt = 30` |
+| `WarnTol` | Warning tolerance for change in water level/velocity within a single iteration of the hydrodynamic solution [m and m/s] e.g. `WarnTol = 0.1` |
 
 ## `[OutputOptions]`
-### `OutFile`
-filename of the netCDF file which outputs will be written to
-`OutFile = 'HurunuiModelOutputs.nc'`
 
-### `OutInt`
-Interval to save data to netCDF file [s]
-`OutInt = 3600`
-
-### `LogInt`
-Interval at which progress will be logged to console/logfile during simulation [s]
-`LogInt = 3600`
-
-### `PlotInt`
-Interval to update plots (zero means no plotting will occur) [s]
-`PlotInt = 7200`
+| Keyword | Description |
+| ------- | ----------- |
+| `OutFile` | Filename of the netCDF file which outputs will be written to e.g. `OutFile = 'ModelOutputs.nc'` |
+| `OutInt` | Interval to save data to netCDF file [s] e.g. `OutInt = 3600` |
+| `LogInt` | Interval at which progress will be logged to console/logfile during simulation [s] e.g. `LogInt = 3600` |
+| `PlotInt` | Interval to update plots (zero means no plotting will occur) [s] e.g. `PlotInt = 7200` |

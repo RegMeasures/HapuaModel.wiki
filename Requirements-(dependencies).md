@@ -10,10 +10,11 @@ HapuaMod runs in **python 3.\*** utilising several python packages which must be
 * **`pandas`** - for tabulated data and timeseries
 * **`pyshp`** - for reading shapefile formatted input data
 * **`scipy`** - for solving the 1D hdrodynamics equations using linear algibra
+* **`ffmpeg`** - for saving animations as mp4 videos (optional but hapuamod.animate will not work without this)
 
 Of these packages `argparse`, `logging`, `math` and `os` are part of the [standard python library](https://docs.python.org/3/library/) so do not require installation. 
 
 One way to set up a python environment with all the required packages is to use anaconda, for example:
 ```
-conda create -n hapuamod python=3.* configobj netCDF4 matplotlib numpy pandas pyshp scipy
+conda create -n hapuamod python=3.* configobj netCDF4 matplotlib numpy pandas pyshp scipy ffmpeg
 ```

@@ -9,6 +9,7 @@
   * [Wave overtopping and overwashing](Wave-overtopping-and-overwashing)
   * Inter-model connectivity
   * [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
+  * [Limitations](Limitations)
 * How to run HapuaMod
   * [Model configuration](Model-configuration)
   * [Running models](Running-models)

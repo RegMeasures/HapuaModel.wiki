@@ -107,6 +107,7 @@ Some physical parameters relating to the model initial condition. Only required 
 | `BeachTopElev` | Crest height of 'new' barrier created by longshore transport across river mouth [m] e.g. `BeachTopElev = 2` |
 | `SpitWidth` | Crest width of 'new' barrier created by longshore transport across river mouth [m] e.g. `SpitWidth = 10` |
 | `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
+| `MinLagoonWidth` | Assumed minimum lagoon width in the online part of the lagoon. This ensures hydraluic connectivity and prevents outlet closure due to lagoon narrowing [m] |
 
 ## `[NumericalParameters]`
 

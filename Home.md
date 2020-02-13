@@ -16,6 +16,7 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 4. [Wave overtopping/overwashing](Wave-overtopping-and-overwashing)
 5. Inter-model connectivity
 6. [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
+7. [Limitations](Limitations)
 
 ## How to run HapuaMod
 1. [Model configuration](Model-configuration)

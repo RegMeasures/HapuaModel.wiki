@@ -108,6 +108,7 @@ Some physical parameters relating to the model initial condition. Only required 
 | `SpitWidth` | Crest width of 'new' barrier created by longshore transport across river mouth [m] e.g. `SpitWidth = 10` |
 | `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
 | `MinLagoonWidth` | Assumed minimum lagoon width in the online part of the lagoon. This ensures hydraluic connectivity and prevents outlet closure due to lagoon narrowing [m] |
+| `OutletSedSpreadDist` | Assumed maximum alongshore distance for spreading gravel discharged from the river onto the shoreline (see [inter-model-connectivity](Inter-model-connectivity#delivery-of-river-gravel-onto-shoreline)) [m]|
 
 ## `[NumericalParameters]`
 

@@ -127,7 +127,7 @@ Some physical parameters relating to the model initial condition. Only required 
 
 | Keyword | Description |
 | ------- | ----------- |
-| `OutFile` | Filename of the netCDF file which outputs will be written to e.g. `OutFile = 'ModelOutputs.nc'` |
+| `OutFile` | Filename of the netCDF file which outputs will be written to (optional, default = filename of the cnf file with the suffix "_outputs.nc") e.g. `OutFile = 'ModelOutputs.nc'` |
 | `OutInt` | Interval to save data to netCDF file [s] e.g. `OutInt = 3600` |
 | `LogInt` | Interval at which progress will be logged to console/logfile during simulation [s] e.g. `LogInt = 3600` |
 | `PlotInt` | Interval to update plots (zero means no plotting will occur) [s] e.g. `PlotInt = 7200` |

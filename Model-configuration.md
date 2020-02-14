@@ -29,6 +29,7 @@ The various sections and keywords are listed below:
 | `RisingLimbTime` | Time for flow to rise prior to event peak [days] e.g. `RisingLimbTime = 1.0` |
 | `HydrographDt` | Discretisation interval for generated flow timeseries [mins] (optional, default=60) e.g. `HydrographDt = 60` |
 | `RandomSeed` | Optional seed value to initialise random number generator [integer] e.g `RandomSeed = 1` |
+| `HydrographStart` | Optional start time to generate hydrograph from (default = model start time). This functionality should be used with `RandomSeed` to allow hotstarting part finished simulations with synthetic hrdrographs. Specified as a string in the format `d mmm yyyy` e.g. `HydrographStart = 1 Jul 2015` |
 | `[[HarmonicTideParameters]]` | Input parameters to the harmonic tide generator. Only required if `SeaLevel = harmonic`. |
 | `MeanSeaLevel` | Mean sea level for generated harmonic tidal boundary [m]. Optional parameter, default = 0. E.g. `MeanSeaLevel = 0` |
 | `TidalRange` | Tidal range for generated harmonic tidal boundary [m] e.g. `TidalRange = 1.44` |

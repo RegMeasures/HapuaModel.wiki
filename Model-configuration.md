@@ -8,7 +8,8 @@ KeywordName = 7.3
 AnotherKeyword = StringInputWithNoSpaces 
 
 [Section2Name]
-# Another comment, for example describing where input data has been derived or what a keyword means
+# Another comment, for example describing where input data has been 
+# derived or what a keyword means
 AKeywordInSection2 = 'A long string input with spaces encapsulated in quotes'
 ```
 
@@ -77,7 +78,8 @@ Some physical parameters relating to the model initial condition. Only required 
 | `StartTime` | Simulation start date (specified as a string in the format `d mmm yyyy`) e.g. `StartTime = '1 Jul 2015'` |
 | `EndTime` | Simulation end date e.g. `EndTime = '30 Jun 2016'` |
 | `HydDt` | Hydraulic Timestep [s] e.g. `HydDt = 5` |
-| `MorDt` | Morphology Timestep [s] e.g. `MorDt = 900` |
+| `MorDtMin` | Minimum morphology Timestep [s] e.g. `MorDtMin = 60`. This should ideally be an exact multiple of the hydraulic timestep. |
+| `MorDtMax` | Maximum morphology Timestep [s] e.g. `MorDtMax = 1920`. During simulation the morphology timestep adaptively changes in the range from `MorDtMin` to `MorDtMax` inclusive. It changes by doubling/halving so ideally `MorDtMax` should equal `MorDtMin * 2^N` where N is an integer. |
 
 ## `[PhysicalParameters]`
 | Keyword | Description |

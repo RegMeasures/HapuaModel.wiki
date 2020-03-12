@@ -16,6 +16,10 @@ Wave power per unit length of wave crest is assumed constant, but the wave angle
 
 ![\alpha_{h,i}=\theta_h-\arctan\left(\frac{Y_i-Y_{i+1}}{\Delta x}\right)](https://latex.codecogs.com/gif.latex?\alpha_{h,i}=\theta_h-\arctan\left(\frac{Y_i-Y_{i&plus;1}}{\Delta&space;x}\right))
 
+| [[images/ShorelineModelFig.png]] |
+|:--:|
+|*Calculation of wave angle (at depth h) relative to each shoreline segment in the 1-Line Shoreline model.*|
+
 2. Estimating breaker depth from wave power
 
 ## Morphological updating

@@ -44,6 +44,7 @@ Note that if this section is provided then SpatialInputs and InitialConditions a
 | ------- | ----------- |
 | `InitialConditionsNetCDF` | NetCDF file from previous model run to use for initial conditions e.g. `InitialConditionsNetCDF = ..\ModelOutputs.nc` |
 | `HotStartTime` | Date and time from specified hotstart file to use as initial conditions for new simulation (specified as a string in the format `d mmm yyyy`) e.g. `HotStartTime = '19 Aug 2015 00:00'` |
+| `ContinueSimulation` | Flag to reset start time to be the same as the timestep which is being used for hotstarting. Note that the original `StartTime` specified in `[TimeInputs]` will still be used for generating random flow timeseries etc. (True/False, default = False) e.g. `ContinueSimulation = True`. |
 
 ## `[SpatialInputs]`
 Parameters specifying the spatial arrangement of the lagoon at the start of the simulation. Only required if `[Hotstart]` is not provided. These can either be provided by specifying:

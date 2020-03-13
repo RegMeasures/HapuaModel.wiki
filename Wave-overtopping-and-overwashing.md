@@ -47,7 +47,7 @@ Whilst this approach would be straightforward to implement it means the partitio
 
 However, early attempts to partition overtopping and overwashing fluxes in HapuaMod based solely on overwash potential did not work well and it became apparent that barrier geometry must also have a role. Intuitively a wide barrier must experience less overwashing and more overtopping. Given that the experiments analysed by Matias et al. (2012) used an approximately 10 m wide barrier it can be assumed that their 0.5m *OP* threshold for overwashing>overtopping applies to barriers of this width. The partitioning approach adopted for HapuaMod is given by:
 
-![\lambda=(OP-0.5)(\frac{10}{W_{barrier}})](https://latex.codecogs.com/gif.latex?\lambda=(OP-0.5)(\frac{10}{W_{barrier}}))
+![\lambda=(OP-0.5)(\frac{10}{W_{barrier}})](https://latex.codecogs.com/gif.latex?{\lambda}=(OP-0.5)(\frac{10}{W_{barrier}}))
 
 Where *&lambda;* is the proportion of *q<sub>s,ow</sub>* deposited on the barrier backshore (overwashing) and (1-*&lambda;*) is the proportion of *q<sub>s,ow</sub>* deposited on the barrier top (overtopping). All cross-shore transport is taken from the shore face.
 

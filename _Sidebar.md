@@ -20,4 +20,4 @@
 * [Directory structure](Directory-structure)
 * [Automated testing](Automated-testing)
 ### Other notes/details
-* [Notes on logic rules in `mor.updateMorphology`](Notes-on-logic-rules-in-mor.updateMorphology)
+* [Notes on logic rules](Notes-on-logic-rules-in-mor.updateMorphology)

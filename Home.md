@@ -12,7 +12,7 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 
 ### How the model works
 1. [Overview](Overview)
-2. [1D river hydrodynamics and morphology](1D-river-hydrodynamics-and-morphodynamics)
+2. [1D river model](1D-river-hydrodynamics-and-morphodynamics)
 3. [1-Line shoreline model](1-line-shoreline-model)
 4. [Wave overtopping/overwashing](Wave-overtopping-and-overwashing)
 5. [Inter-model connectivity](Inter-model-connectivity)
@@ -26,7 +26,7 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 4. [Animating results](Animating-results)
 
 ### Model development
-1. [Introduction to using the HapuaMod GitHub repository](Introduction-to-using-the-HapuaMod-GitHub-repository)
+1. [Intro to this GitHub repo](Introduction-to-using-the-HapuaMod-GitHub-repository)
 2. [Directory structure](Directory-structure)
 3. [Automated testing](Automated-testing)
 

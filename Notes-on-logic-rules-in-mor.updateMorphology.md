@@ -67,7 +67,7 @@ If a truncation occurs a further check is carried out to test if there is any la
 
 `INFO   : Schematisation requires removal of any remaining gravel between new lagoon and cliff-toe as part of extension
 
-### 6. Check for erosion of the barrier between the online outlet channel and shoreline which would cause truncation
+### 6. Check for seaward end truncation of the outlet due to erosion of the barrier between the online outlet channel and shoreline
 *(only carried out if the outlet channel is open and crosses more than one transect)* 
 
 The upstream most transect of the outlet channel is excluded from the check as truncation here would result in a zero length outlet channel. If the barrier between the outlet channel and shoreline is completely eroded then:

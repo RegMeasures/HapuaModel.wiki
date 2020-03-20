@@ -45,10 +45,10 @@ If center of outlet end has elongated across a transect line then create a new o
 
 `INFO   : Outlet channel elongated rightwards across transect line X = ####.#m`
 
-### 4. Check for erosion of the barrier between the outlet channel and the sea in the upstream most transect of the outlet channel.
+### 4. Check for erosion of the barrier between the outlet channel and shoreline in the upstream most transect of the outlet channel.
 *(Only carried out if outlet open)*
 
-Truncation is not possible here as it would leave a zero length outlet channel so we adjust the outlet channel position to prevent it by moving the channel inland (whilst preserving mass balance) to restore a positive barrier width between the outlet channel and sea.
+Truncation is not possible here as it would leave a zero length outlet channel so we adjust the outlet channel position to prevent it by moving the channel inland (whilst preserving mass balance) to restore a positive barrier width between the outlet channel and shoreline.
 
 `INFO   : Preventing seaward truncation at X = ####.#m as it would result in a length 0 outlet channel`
 
@@ -67,10 +67,10 @@ If a truncation occurs a further check is carried out to test if there is any la
 
 `INFO   : Schematisation requires removal of any remaining gravel between new lagoon and cliff-toe as part of extension
 
-### 6. Check for erosion of the barrier between the online outlet channel and the sea which would cause truncation
+### 6. Check for erosion of the barrier between the online outlet channel and shoreline which would cause truncation
 *(only carried out if the outlet channel is open and crosses more than one transect)* 
 
-The upstream most transect of the outlet channel is excluded from the check as truncation here would result in a zero length outlet channel. If the barrier between the outlet channel and sea is completely eroded then:
+The upstream most transect of the outlet channel is excluded from the check as truncation here would result in a zero length outlet channel. If the barrier between the outlet channel and shoreline is completely eroded then:
 * the downstream end of the outlet channel is moved to a position half way between the downstream most completely eroded transect, and the next transect upstream.
 * the `OutletChanIx` variable is updated with the new outlet configuration (as it is used for future logic steps).
 
@@ -86,4 +86,21 @@ Truncation is not possible here as it would leave a zero length outlet channel s
 If this happens we have to check if the barrier backshore is pushed into the cliff where we moved it. If this has happened then we move sediment from the cliff to the lagoon/outlet channel bank (lagoon width=0) to restore things to their rightfull order (change preserves mass balance). 
 
 `INFO   : Preventing lagoonward truncation means outlet channel pushed into cliff at X = ####.#m`
+
+### 7. Check for erosion of barrier between offline outlet channel and shoreline
+If the seaward bank of the outlet channel overlaps the shoreline at any transects then remove the outlet channel from those transect and retreat the shoreline to preserve mass balance.
+
+`INFO   : Outlet intersects shoreline at X = ####.#m - filling outlet with sediment from shoreface`
+
+### 8. Check for erosion of the barrier between the offline outlet channel and lagoon
+If the lagoonward bank of the outlet channel overlaps the lagoon edge at any transects then remove the outlet channel from those transects and advance the lagoon backshore to preserve mass balance.
+
+`INFO   : Outlet intersects lagoon at X = %.1fm - adding channel width into lagoon`
+
+### 9. Check for erosion breach between lagoon and sea
+First identify any locations where the barrier between the lagoon and shoreface is completely eroded. If there are one or more locations where this is the case then:
+* If the outlet is currently closed then trigger a breach
+* If the outlet is not closed then check if the potential breach is closer to the river than the existing outlet if it is then trigger a breach.
+
+**NEED TO HANDLE ERODED TRANSECTS WHICH ARE NOT BREACHES...**
 

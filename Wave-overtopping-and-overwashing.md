@@ -1,5 +1,5 @@
 ## Overview
-The only cross-shore processes included in HapuaMod are wave overtopping and overwashing. The terms overtopping and overwashing are used in-line with descriptions by Orford and Carter (1982): Overtopping occurs when swash reaches the barrier crest and then infiltrates, depositing sediment on the crest; and Overwashing occurs when swash flows right over the barrier crest, eroding the crest and moving sediment onto the barrier backshore.
+The only cross-shore processes included in HapuaMod are wave overtopping and overwashing. The terms overtopping and overwashing are used in-line with descriptions by Orford and Carter (1982): Overtopping occurs when swash reaches the barrier crest and then infiltrates, depositing sediment on the crest; and Overwashing occurs when swash flows right over the barrier crest, moving sediment onto the barrier backshore.
 
 HapuaMod calculates runup at each shore transect, and from this calculates overtopping potential, the runup height relative to the local barrier crest elevation.
 
@@ -36,20 +36,16 @@ Whilst this approach was developed for sandy barriers it seems to have some effi
 
 ## Morphological updating: Partitioning overtopping and overwashing
 
-HapuaMod tracks the horizontal position of the barrier as well as its crest height (see [model schematisation](../Overview#Schematisation)). In order to update the barrier geometry based on the computed overtopping/overwashing rate it is necessary to know where sediment is moving from and to. This requires partitioning the cross-shore transport into overtopping (i.e. sediment deposited onto the barrier crest), and overwashing (i.e. sediment deposited on the barrier backshore). Lorenzo-Trueba and Ashton (2014) partition between overtopping and overwashing based on 'deficit volumes' i.e. the volume of sediment required to enlarge the barrier to an equilibrium barrier width, *W<sub>e</sub>*, and equilibrium barrier height,*H<sub>e</sub>*:
+HapuaMod tracks the horizontal position of the barrier as well as its crest height (see [model schematisation](../Overview#Schematisation)). In order to update the barrier geometry based on the computed overtopping/overwashing rate it is necessary to know where sediment is moving from and to. This requires partitioning the cross-shore transport into overtopping (i.e. sediment deposited onto the barrier crest), and overwashing (i.e. sediment deposited on the barrier backshore). HapuaMod uses a simple approach to partitioning between overwashing and overtopping based on setting a target barrier height and width for a fully developed barrier. This is somewhat similar to the approach of Lorenzo-Trueba and Ashton (2014) who partition between overtopping and overwashing based on 'deficit volumes' i.e. the volume of sediment required to enlarge the barrier to an equilibrium barrier width, *W<sub>e</sub>*, and equilibrium barrier height,*H<sub>e</sub>*:
 
 | [[images/LorenzoTruebaAshton_OverwashPartitioning.png]] |
 |:--:|
 |*Lorenzo-Trueba and Ashton deficit volume approach to calculating overwashing/overtopping (Fig 4, Lorenzo-Trueba and Ashton 2014)*|
 
-Whilst this approach would be straightforward to implement it means the partitioning would be solely a function of barrier geometry, rather than the wave properties. This is appropriate for the long timescales of shoreline evolution which are simulated by Lorenzo-Trueba and Ashton (2014). We prefer to use an approach based on the overtopping potential as observations indicate that overtopping potential is a good indicator of the likelihood of overwashing vs overtopping (Matias et al. 2012), which is consistent with our observations of the Hurunui Hāpua (Measures et al, submitted). Based on experimental data Matias et al. (2012) found that: 
-> For *OP*<0.5 m, overtopping (80%) is more likely than overwashing (20%), while the reverse is true for *OP*>0.5 m (24% overtopping and 76% overwashing).
+HapuaMod differs from the Lorenzo-Trueba and Ashton approach as the total overwashing/overtopping transport rate is set based on wave data (see the description of [sediment transport rates due to overtopping/overwashing](Wave-overtopping-and-overwashing#sediment-transport-rates-due-to-overtoppingoverwashing) above) and the barrier geometry is used purely for partitioning transport between the barrier top and backshore.
 
-However, early attempts to partition overtopping and overwashing fluxes in HapuaMod based solely on overwash potential did not work well and it became apparent that barrier geometry must also have a role. Intuitively a wide barrier must experience less overwashing and more overtopping. Given that the experiments analysed by Matias et al. (2012) used an approximately 10 m wide barrier it can be assumed that their 0.5m *OP* threshold for overwashing>overtopping applies to barriers of this width. The partitioning approach adopted for HapuaMod is given by:
+In HapuaMod a simple linear relationship is defined for target barrier dimensions and cross-shore transport occurring at each transect during a given timestep is set as either overtopping or overwashing in order to move the barrier dimesions towards the target dimensions.
 
-![\lambda=(OP-0.5)(\frac{10}{W_{barrier}})](https://latex.codecogs.com/gif.latex?{\lambda}=(OP-0.5)(\frac{10}{W_{barrier}}))
-
-Where *&lambda;* is the proportion of *q<sub>s,ow</sub>* deposited on the barrier backshore (overwashing) and (1-*&lambda;*) is the proportion of *q<sub>s,ow</sub>* deposited on the barrier top (overtopping). All cross-shore transport is taken from the shore face.
 
 ## Limitations
 The simplified approach to calculating cross-shore sediment transport in HapuaMod has several limitations including:

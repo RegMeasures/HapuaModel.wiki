@@ -22,8 +22,10 @@ The cross-shore morphology model is very simple and only considers overtopping/o
 1. Runup height above still water level is calculated using the equation for gravel beaches derived by Poate et al 2016. 
 2. Overwash potential is calculated as *sea level* plus *runup* minus *barrier crest height* (as in Matias et al. 2012). 
 3. If overwash potential is positive (i.e. runup greater than barrier crest height) then cross-shore transport rate is calculated as a function of overwash potential.
-4. Cross-shore transport is partitioned between overtopping (sediment deposited onto top of barrier) and overwashing (sediment deposited on back of barrier). The proportion of sediment overwashing increases for higher overwash potential, and reduces for greater barrier width.
+4. Cross-shore transport is partitioned between overtopping (sediment deposited onto top of barrier) and overwashing (sediment deposited on back of barrier). The partitioning depends on the current width and height of the barrier compared to user specified target height/width.
 5. Morphology is updated by taking sediment off the foreshore and moving it to the barrier top/back.
+
+Full details of the cross-shore transport model are given [here](Wave-overtopping-and-overwashing).
 
 ## Model coordinate system
 HapuaMod converts the shoreline, outlet channel and lagoon geometry from real world Eastings and Northings into a model coordinate system where:
@@ -69,6 +71,11 @@ Prior to conducting hydraulic calculations HapuaMod assembles a continuous chann
 6. dummy cross-section at the downstream boundary (see [1D river hydrodynamics and morphodynamics](1D-river-hydrodynamics-and-morphodynamics) for an explanation of the dummy section).
 
 Each (rectangular) cross-section on the combined channel has properties: bed elevation, cross-section width, distance to next cross-section, water depth and cross-section mean velocity
+
+## Timestepping
+The fluvial hydrodynamics change rapidly with tidal changes in sea level and require a short timestep (seconds). Morphological changes in the model (e.g. changes in bed/barrier level, shoreline/channel position etc) happen much more slowly (minutes to hours). To reduce simulation time, whilst allowing the hydrodynamics to be solved with a sufficiently short timestep, HapuaMod decouples the hydrodynamic and morphological timesteps, with morphological timesteps typically one to two orders of magnitude greater than hydrodynamic timesteps.
+
+To further reduce simulation time HapuaMod uses an adaptive morphological timestep to accelerate periods where little morphological change occurs. The morphological timestep is adjusted, within user specified limits, to maximise the timestep whilst keeping the rate of adjustment of elevation and position everywhere in the model below a user specified threshold.
 
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042

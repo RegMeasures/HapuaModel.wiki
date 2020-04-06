@@ -77,6 +77,8 @@ The fluvial hydrodynamics change rapidly with tidal changes in sea level and req
 
 To further reduce simulation time HapuaMod uses an adaptive morphological timestep to accelerate periods where little morphological change occurs. The morphological timestep is adjusted, within user specified limits, to maximise the timestep whilst keeping the rate of adjustment of elevation and position everywhere in the model below a user specified threshold.
 
+Further explanation of how the adaptive timestep is calculated is given [here](Notes-on-logic-rules-in-mor.updateMorphology#adjust-adaptive-timestep).
+
 ## References
 Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042
 

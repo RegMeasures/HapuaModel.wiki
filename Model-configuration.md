@@ -112,6 +112,7 @@ Some physical parameters relating to the model initial condition. Only required 
 | `SpitWidth` | Crest width of 'new' barrier created by longshore transport across river mouth [m] e.g. `SpitWidth = 10.0` |
 | `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
 | `OutletSedSpreadDist` | Assumed maximum alongshore distance for spreading gravel discharged from the river onto the shoreline (see [inter-model-connectivity](Inter-model-connectivity#delivery-of-river-gravel-onto-shoreline)). Note that while it is possible to specify any value greater than or equal to `AlongShoreDx` it is recommended that `OutletSedSpreadDist` should be an exact multiple of `AlongShoreDx` (otherwise this will introduce small mass-balance errors due to the way it is implemented) [m] e.g. `OutletSedSpreadDist = 100.0` |
+| `OutletBankEroFac` | Proportion of bank erosion occuring on outside bend of the downstream end of the outlet channel. `OutletBankEroFac = 0` means there is no preferential erosion of the outside bank (i.e. even split of erosion between banks), `OutletBankEroFac = 1` means all erosion occurs on outside bank, and `0 < OutletBankEroFac < 1` weights erosion towards outside bank.
 
 ## `[NumericalParameters]`
 

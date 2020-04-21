@@ -80,17 +80,17 @@ Some physical parameters relating to the model initial condition. Only required 
 | `EndTime` | Simulation end date e.g. `EndTime = '30 Jun 2016'` |
 | `HydDt` | Hydraulic Timestep [s] e.g. `HydDt = 5` |
 | `MorDtMin` | Minimum morphology Timestep [s] e.g. `MorDtMin = 60`. This should ideally be an exact multiple of the hydraulic timestep. |
-| `MorDtMax` | Maximum morphology Timestep [s] e.g. `MorDtMax = 1920`. During simulation the morphology timestep adaptively changes in the range from `MorDtMin` to `MorDtMax` inclusive. It changes by doubling/halving so ideally `MorDtMax` should equal `MorDtMin * 2^N` where N is an integer. |
+| `MorDtMax` | Maximum morphology Timestep [s] e.g. `MorDtMax = 1920`. During simulation the morphology timestep adaptively changes in the range from `MorDtMin` to `MorDtMax` inclusive. It changes by doubling/halving so ideally `MorDtMax` should equal `MorDtMin * 2<sup>N</sup>` where N is an integer. |
 
 ## `[PhysicalParameters]`
 | Keyword | Description |
 | ------- | ----------- |
 | `Kcoef` | K coefficient for longshore transport calculation (non-dimensional) e.g. `Kcoef = 0.03` |
-| `RhoSed` | Sediment density [kg/m^3] e.g. `RhoSed = 2650` |
-| `RhoSea` | Seawater density [kg/m^3] e.g. `RhoSea = 1025` |
-| `RhoRiv` | River water density [kg/m^3] e.g. `RhoRiv = 1000` |
+| `RhoSed` | Sediment density [kg/m<sup>3</sup>] e.g. `RhoSed = 2650` |
+| `RhoSea` | Seawater density [kg/m<sup>3</sup>] e.g. `RhoSea = 1025` |
+| `RhoRiv` | River water density [kg/m<sup>3</sup>] e.g. `RhoRiv = 1000` |
 | `VoidRatio` | Sediment void ratio e.g. `VoidRatio = 0.4` |
-| `Gravity` | Gravity [m/s^2] e.g. `Gravity = 9.81` |
+| `Gravity` | Gravity [m/s<sup>2</sup>] e.g. `Gravity = 9.81` |
 | `GammaRatio` | Ratio of water depth at breakpoint to breaking wave height (WaveHeightAtBreaking = GammaRatio x WaterDepthAtBreakPoint) e.g. `GammaRatio = 0.5` |
 | `WaveDataDepth` | Depth of output point for wave model data given in WaveConditions file [m] e.g. `WaveDataDepth = 10.0` |
 | `ClosureDepth` | Closure depth for single line shoreline model [m] e.g. `ClosureDepth = 5.0` |
@@ -100,11 +100,11 @@ Some physical parameters relating to the model initial condition. Only required 
 | `CritShieldsStress` | Critical shields stress for initiation of bedload transport e.g. `CritShieldsStress = 0.03`|
 | `UpstreamLength` | Upstream river length to simulate [m] e.g. `UpstreamLength = 1000` |
 | `RiverWidth` | River width upstream of hapua [m] e.g. `RiverWidth = 100` |
-| `RoughnessManning` | Fluvial hydraulic roughness (Manning's n) [m^(-1/3).s] e.g. `RoughnessManning = 0.03` |
+| `RoughnessManning` | Fluvial hydraulic roughness (Manning's n) [m<sup>(-1/3)</sup>.s] e.g. `RoughnessManning = 0.03` |
 | `WidthDepthRatio` | Width-Depth ratio of eroding channel [dimensionless] e.g. `WidthDepthRatio` = 30 |
 | `BackshoreElev` | Elevation of top of lagoon backshore [m] e.g. `BackshoreElev = 30` |
 | `MaxOutletElev` | Maximum elevation of the downstream end of the outlet channel [m] This elevation is applied downstream of the last real outlet channel cross-section and should be below the minimum sea level. e.g. `MaxOutletElev = -2.0` |
-| `OT_coef` | Overtopping coefficient - controls magnitude of overtopping sediment flux [s^-1] e.g. `OT_coef = 0.0002` |
+| `OT_coef` | Overtopping coefficient - controls magnitude of overtopping sediment flux [s<sup>-1</sup>] e.g. `OT_coef = 0.0002` |
 | `OT_exp` | Overtopping exponent (recommended value = 2) e.g. `OT_exp = 2` |
 | `OwProp_coef` | Overwash proportion coefficient e.g. `OwProp_coef = 10` |
 | `MinOpForOw` | Minimum overtopping potential for overwash to initiate e.g. `MinOpForOw = 0.0` |
@@ -112,7 +112,8 @@ Some physical parameters relating to the model initial condition. Only required 
 | `SpitWidth` | Crest width of 'new' barrier created by longshore transport across river mouth [m] e.g. `SpitWidth = 10.0` |
 | `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
 | `OutletSedSpreadDist` | Assumed maximum alongshore distance for spreading gravel discharged from the river onto the shoreline (see [inter-model-connectivity](Inter-model-connectivity#delivery-of-river-gravel-onto-shoreline)). Note that while it is possible to specify any value greater than or equal to `AlongShoreDx` it is recommended that `OutletSedSpreadDist` should be an exact multiple of `AlongShoreDx` (otherwise this will introduce small mass-balance errors due to the way it is implemented) [m] e.g. `OutletSedSpreadDist = 100.0` |
-| `OutletBankEroFac` | Proportion of bank erosion occuring on outside bend of the downstream end of the outlet channel. `OutletBankEroFac = 0` means there is no preferential erosion of the outside bank (i.e. even split of erosion between banks), `OutletBankEroFac = 1` means all erosion occurs on outside bank, and `0 < OutletBankEroFac < 1` weights erosion towards outside bank.
+| `OutletBankEroFac` | Proportion of bank erosion occuring on outside bend of the downstream end of the outlet channel. `OutletBankEroFac = 0` means there is no preferential erosion of the outside bank (i.e. even split of erosion between banks), `OutletBankEroFac = 1` means all erosion occurs on outside bank, and `0 < OutletBankEroFac < 1` weights erosion towards outside bank. |
+| `BarrierPermeability` | Barrier permeability in m<sup>3</sup>/s, per m barrier length, per m head difference from lagoon to ocean [m/s] e.g. `BarrierPermeability = 0.001` i.e. 1m<sup>3</sup>/s per km of barrier if there is a 1m level difference between lagoon and sea.|
 
 ## `[NumericalParameters]`
 

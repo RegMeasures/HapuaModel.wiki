@@ -73,6 +73,7 @@ If a truncation occurs a further check is carried out to test if there is any la
 The upstream most transect of the outlet channel is excluded from the check as truncation here would result in a zero length outlet channel. If the barrier between the outlet channel and shoreline is completely eroded then:
 * the downstream end of the outlet channel is moved to a position half way between the downstream most completely eroded transect, and the next transect upstream.
 * the `OutletChanIx` variable is updated with the new outlet configuration (as it is used for future logic steps).
+* the outlet channel downstream width and bed elevation remain unchanged.
 
 `INFO   : Truncating seaward end of outlet channel (due to erosion)`
 
@@ -95,12 +96,48 @@ If the seaward bank of the outlet channel overlaps the shoreline at any transect
 ### 8. Check for erosion of the barrier between the offline outlet channel and lagoon
 If the lagoonward bank of the outlet channel overlaps the lagoon edge at any transects then remove the outlet channel from those transects and advance the lagoon backshore to preserve mass balance.
 
-`INFO   : Outlet intersects lagoon at X = %.1fm - adding channel width into lagoon`
+`INFO   : Outlet intersects lagoon at X = ####.#m - adding channel width into lagoon`
 
 ### 9. Check for erosion breach between lagoon and sea
-First identify any locations where the barrier between the lagoon and shoreface is completely eroded. If there are one or more locations where this is the case then:
-* If the outlet is currently closed then trigger a breach
-* If the outlet is not closed then check if the potential breach is closer to the river than the existing outlet if it is then trigger a breach.
+First identify any locations where the barrier between the lagoon and shoreface is completely eroded. 
 
-**NEED TO HANDLE ERODED TRANSECTS WHICH ARE NOT BREACHES...**
+`INFO   : Barrier completely eroded at X = ####.#m`
+
+If there are one or more locations where hte barrier is completely eroded then:
+* check if the eroded locations are hydraulically connected to the river - if none are connected then do not trigger a breach: `INFO   : Not possible for breach to occur as eroded barrier is on disconnected part of lagoon`
+* If the outlet is currently closed then trigger a breach at the eroded location which is closest to the river: `INFO   : Erosion breach of previously closed lagoon`
+* If the outlet is not closed then check if the potential breach closest to the river is closer to the river than the existing outlet and if it is then trigger a breach there: `INFO   : Erosion breach in open lagoon`, otherwise assume no breach (as the model can only have 1 outlet channel): `INFO   : Preventing breach as eroded barrier is further from river than existing outlet`.
+
+The process for creating a new breach happens later in mor (see below).
+
+For any transects with a completely eroded barrier where a breach is not triggered (because of one of the rules above or because there was another simultaneously eroded transect closer to the river) the shoreline and barrier backshore are both adjusted slightly to prevent a negative barrier width (this adjustment introduces a slight mass-balance error but is rare and small).
+
+### 10. If no erosion breach then check for overtopping breach
+(If an erosion breach has already been identified Then skip this step). Identify any locations where the lagoon water level (or outlet channel water level where there is an outlet channel in the transect) is greater than the barrier crest. At present hapuamod only checks for overtopping breaches to the sea, not between the lagoon and the outlet channel (these seem unlikely but i guess they probably can happen in reality occasionally, maybe???).
+
+`INFO   : Potential overtopping breach at X = ####.#m`
+
+If there are one or more overtopping locations then:
+* check if the spill location is hydraulically connected to the river - if none are connected then do not trigger a breach: `INFO   : Not possible for breach to occur as spill is on disconnected part of lagoon`
+* if the outlet is currently closed then trigger a breach at the spill location closest to the river: `INFO   : Spill breach of closed lagoon at X = ####.#m`
+* if the outlet is open then check if the spill closest to the river is closer to the river than the existing outlet, and if it is then trigger a breach there: `INFO   : Spill breach of open lagoon at X = ####.#m`
+
+### 11. Create a breach if one has been triggered
+If a breach has been triggered via erosion (9) or overtopping/spill (10) then modify the morphology to reposition the outlet. 
+
+If the breach is on the outlet channel (which must have been caused by overtopping as if truncation was caused by erosion it would have been picked up at (6)) then shift the downstream end of the outlet channel to the breach location - no changes to outlet end width or elevation are applied.
+
+`INFO   : Outlet truncation due to breach at X = ####.#m`
+
+If the breach is in a location with no outlet channel (i.e. a true breach rather than a seaward truncation of the outlet channel) then:
+* Shift both the upstream and downstream ends of the outlet channel to the breach location.
+* Insert an outlet channel cross-section into the transect where the breach occurred. The cross-section is located in the middle of the barrier unless this would put it closer than `SpitWidth` to the shoreline, in which case it is shifted lagoonward from the barrier center. Outlet channel width is set equal to the current width of the downstream end of the outlet channel, outlet-channel bed-elevation is set half way between the lagoon bed level and the bed level of the downstream end of the outlet channel (the bed level and width of the downstream end of the outlet channel is not changed). Barrier crest height on both sides of the barrier is set at the pre-breach crest elevation.
+
+`INFO   : Breach/creation of new outlet channel at X = ####.#m`
+
+After creating a completely new breach it is necessary to check that the outlet channel cross-section fits completely within the barrier - if it doesn't then the barrier backshore position in the breached transect is retreated `INFO   : barrier widened to fit breach outlet channel`, and then, if necessary, the cliff is retreated as well `INFO: cliff retreated to fit breach outlet channel`.
+
+### 12. Prevent lagoon closure inline with the river
+To ensure that there is always at least 1 viable online cross-section in the lagoon (needed for the fluvial hydrodynamics component of hapuamod) a final check is carried out that the lagoon width at the point the river enters (X=0) is not narrower than `MinOutletWidth`. If it is less than this threshold then shift the backshore position (which is slightly meaningless for this transect!) inland as required to maintain this minimum width.
+
 

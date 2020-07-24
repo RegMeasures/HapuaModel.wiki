@@ -98,6 +98,7 @@ Some physical parameters relating to the model initial condition. Only required 
 | `RiverSlope` | River bed slope upstream of lagoon [m/m] e.g. `RiverSlope = 0.003` |
 | `GrainSize` | Median grain size for fluvial sediment transport (D50) [m] e.g. `GrainSize = 0.032` |
 | `CritShieldsStress` | Critical shields stress for initiation of bedload transport e.g. `CritShieldsStress = 0.03`|
+| `MPM_coef` | Coefficient for Meyer Peter Muller bedload transport formula e.g. `MPM_coef = 8` |
 | `UpstreamLength` | Upstream river length to simulate [m] e.g. `UpstreamLength = 1000` |
 | `RiverWidth` | River width upstream of hapua [m] e.g. `RiverWidth = 100` |
 | `RoughnessManning` | Fluvial hydraulic roughness (Manning's n) [m<sup>(-1/3)</sup>.s] e.g. `RoughnessManning = 0.03` |

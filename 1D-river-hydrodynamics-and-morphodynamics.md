@@ -39,31 +39,22 @@ The model uses an implicit Preissmann (4-point box) scheme to discretise the St-
 
 ## Morphodynamics
 ### Bedload transport
-The model uses the Bagnold (1980) streampower approach to calculating bedload transport, assuming a uniform, single size sediment. 
-
-![i_b = \left ( i_b \right )_* \left (\frac{\omega-\omega_0}{\left (\omega-\omega_0  \right )_*}  \right )^{3/2} \left (\frac{h}{h_*}  \right )^{-2/3} \left (\frac{D}{D_*}  \right )^{-1/2}](https://latex.codecogs.com/gif.latex?i_b&space;=&space;\left&space;(&space;i_b&space;\right&space;)_*&space;\left&space;(\frac{\omega-\omega_0}{\left&space;(\omega-\omega_0&space;\right&space;)_*}&space;\right&space;)^{3/2}&space;\left&space;(\frac{h}{h_*}&space;\right&space;)^{-2/3}&space;\left&space;(\frac{D}{D_*}&space;\right&space;)^{-1/2})
+The model uses a generalised Meyer-Peter and Muller (1948) style bedload transport formula assuming a uniform, single size sediment. 
 
 Where:
-- *i<sub>b</sub>* is transport rate of bedload (immersed weight per unit width, kg m<sup>-1</sup> s<sup>-1</sup>)
-- *&omega;* is streampower per unit bed area: *&omega; = &rho; S V h*
-- *&omega;<sub>0</sub>* is the nominal threshold value of *&omega;* at which bed movement starts: *&omega;<sub>0</sub>* &approx; 5.75 ( *&gamma; D &theta;<sub>0</sub>* )<sup>3/2</sup> (*g* / *&rho;* )<sup>1/2</sup> log( 12*h*/*D* )
 - *h* is water depth
-- *D* is the modal bed material grain size (assuming unimodal sediment)
+- *D* is the bed material grain size (assuming unisize sediment)
 - *&rho;* is water density
-- *&theta;<sub>0</sub>* is the critical shields stress, assumed to have a constant value of 0.04
-and starred values refer to reference values from experimental data. Bagnold (1980) supplies values based on experimental data:
-- (*i<sub>b</sub>*)<sub>&ast;</sub> = 0.1 kg m<sup>-1</sup> s<sup>-1</sup>
-- (*&omega;* - *&omega;<sub>0</sub>*)<sub>&ast;</sub> = 0.5 kg m<sup>-1</sup> s<sup>-1</sup>
-- *h<sub>&ast;</sub>* = 0.1 m
-- *D<sub>&ast;</sub>* = 0.0011 m
+- *&rho;<sub>s</sub>* = sediment density
+- *&theta;<sub>0</sub>* is the critical shields stress
 
-To convert *i<sub>b</sub> B* into total volumetric transport rate at each cross section, *Q<sub>s</sub>* (bulk volume of bed material, including voids).
-
-*Q<sub>s</sub>* = *i<sub>b</sub> B* / (*&rho;<sub>s</sub>* (1 - *&alpha;*))
-*&rho;<sub>s</sub>* = sediment density
+*Q<sub>s</sub>* = *q<sub>s</sub> B* / (1 - *&alpha;*))
 
 Where:
+- *B* = channel width
 - *&alpha;* = void ratio
+
+Defaults for the coefficient (3.97), exponent (1.5) and critical dimensionless shear stress (0.0495) have been taken from Wong and Parker's reanalysis of the original Meyer-Peter and Muller data (Wong and Parker 2006).
 
 ### Morphological updating
 
@@ -78,4 +69,6 @@ In order to calculate erosion and deposition at each cross-section using the Exn
 To enable the calculation of erosion/deposition at the downstream cross-section an additional 'dummy' cross-section has been introduce at the downstream end of the model. This cross-section has the same width as the downstream end of the outlet channel and it's bed level is set to the minimum of either the bed level of the downstream end of the outlet channel, or a specified bed level '*MaxOutletElev*' (see input file specifications). This dummy cross-section is included in the hydraulics calculations.
 
 ## References
-Bagnold R.A. (1980) An empirical correlation of bedload transport rates in flumes and natural rivers. Proc R Soc Lond A Math Phys Sci 372(October):453–473. http://www.jstor.org/stable/2397042
+Meyer-Peter E., Müller R. (1948) Formulas for bed-load transport. In: Proceedings of the 2nd Meeting of the International Association for Hydraulic Structures Research.p 39–64.
+
+Wong M., Parker G. (2006) Reanalysis and Correction of Bed-Load Relation of Meyer-Peter and Müller Using Their Own Database. J Hydraul Eng 132(11):1159–1168.

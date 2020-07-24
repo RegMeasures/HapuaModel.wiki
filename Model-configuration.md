@@ -86,19 +86,20 @@ Some physical parameters relating to the model initial condition. Only required 
 | Keyword | Description |
 | ------- | ----------- |
 | `Kcoef` | K coefficient for longshore transport calculation (non-dimensional) e.g. `Kcoef = 0.03` |
-| `RhoSed` | Sediment density [kg/m<sup>3</sup>] e.g. `RhoSed = 2650` |
-| `RhoSea` | Seawater density [kg/m<sup>3</sup>] e.g. `RhoSea = 1025` |
-| `RhoRiv` | River water density [kg/m<sup>3</sup>] e.g. `RhoRiv = 1000` |
-| `VoidRatio` | Sediment void ratio e.g. `VoidRatio = 0.4` |
-| `Gravity` | Gravity [m/s<sup>2</sup>] e.g. `Gravity = 9.81` |
-| `GammaRatio` | Ratio of water depth at breakpoint to breaking wave height (WaveHeightAtBreaking = GammaRatio x WaterDepthAtBreakPoint) e.g. `GammaRatio = 0.5` |
+| `RhoSed` | Sediment density [kg/m<sup>3</sup>] (optional, default = 2650) e.g. `RhoSed = 2650` |
+| `RhoSea` | Seawater density [kg/m<sup>3</sup>] (optional, default = 1025) e.g. `RhoSea = 1025` |
+| `RhoRiv` | River water density [kg/m<sup>3</sup>] (optional, default = 1000) e.g. `RhoRiv = 1000` |
+| `VoidRatio` | Sediment void ratio (optional, default = 0.3) e.g. `VoidRatio = 0.3` |
+| `Gravity` | Gravity [m/s<sup>2</sup>] (optional, default = 9.81) e.g. `Gravity = 9.81` |
+| `GammaRatio` | Ratio of water depth at breakpoint to breaking wave height (WaveHeightAtBreaking = GammaRatio x WaterDepthAtBreakPoint) (optional, default = 0.5) e.g. `GammaRatio = 0.5` |
 | `WaveDataDepth` | Depth of output point for wave model data given in WaveConditions file [m] e.g. `WaveDataDepth = 10.0` |
 | `ClosureDepth` | Closure depth for single line shoreline model [m] e.g. `ClosureDepth = 5.0` |
 | `BeachSlope` | Beach shoreface slope for runup calculation [m/m] e.g. `BeachSlope = 0.13` |
 | `RiverSlope` | River bed slope upstream of lagoon [m/m] e.g. `RiverSlope = 0.003` |
 | `GrainSize` | Median grain size for fluvial sediment transport (D50) [m] e.g. `GrainSize = 0.032` |
-| `CritShieldsStress` | Critical shields stress for initiation of bedload transport e.g. `CritShieldsStress = 0.03`|
-| `MPM_coef` | Coefficient for Meyer Peter Muller bedload transport formula e.g. `MPM_coef = 8` |
+| `CritShieldsStress` | Critical shields stress for initiation of bedload transport. See [wiki regarding bedload transport](1D-river-hydrodynamics-and-morphodynamics#bedload-transport) for more details (optional, default = 0.0495) e.g. `CritShieldsStress = 0.0495` |
+| `MPM_coef` | Coefficient for generalised Meyer-Peter-Muller style bedload transport formula. See [wiki regarding bedload transport](1D-river-hydrodynamics-and-morphodynamics#bedload-transport) for more details (optional, default = 3.97) e.g. `MPM_coef = 3.97` |
+| `MPM_exp` | Exponent for generalised Meyer-Peter-Muller style bedload transport formula. See [wiki regarding bedload transport](1D-river-hydrodynamics-and-morphodynamics#bedload-transport) for more details (optional, default = 1.5) e.g. `MPM_exp = 1.5` |
 | `UpstreamLength` | Upstream river length to simulate [m] e.g. `UpstreamLength = 1000` |
 | `RiverWidth` | River width upstream of hapua [m] e.g. `RiverWidth = 100` |
 | `RoughnessManning` | Fluvial hydraulic roughness (Manning's n) [m<sup>(-1/3)</sup>.s] e.g. `RoughnessManning = 0.03` |

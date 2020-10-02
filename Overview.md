@@ -1,5 +1,5 @@
 ## Model components
-HapuaMod is a pseudo 2D model consisting of three interlinked 1D models:
+HāpuaMod is a pseudo 2D model consisting of three interlinked 1D models:
 
 ### 1D Fluvial hydrodynamics and morphodynamics model
 The fluvial model component simulates flow and bedload transport in the lower part of the river upstream of the lagoon, through the online part of the lagoon and through the outlet channel to the sea. The fluvial model is discretised into rectangular cross-sections, each of which is defined by a bed level and width. Additionally the 'offline' parts of the lagoon are included as additional area for water storage attached to the first and last cross-sections of the 'online' part of the lagoon. At each hydraulic time-step the model depth and velocity at each cross-section is calculated using the full 'unsteady' St-Venant equations of open channel flow. River inflow and sea/tide level provide the hydraulic boundary conditions for the model. Bed roughness is specified using a globally constant Manning's 'n' value. In order to maintain a stable solution the hydraulic time-step needs to short (seconds) but a longer morphological time-step is used for all other calculations to reduce model run-time.
@@ -12,7 +12,7 @@ Full details of the fluvial model are given [here](1D-river-hydrodynamics-and-mo
 
 ### Longshore transport model (1-line shoreline model)
 
-Hapuamod includes a very simple 1-line shoreline model to simulate longshore transport and horizontal movement (advance/retreat) of the shoreline. At each morphological timestep the model calculates the angle of each shoreline segment between transects. Based on this angle the model refracts wave energy to the breakpoint and calculates longshore transport rate using the CERC formula (Coastal Engineering Research Center 1984, Komar 1971). The rate of deposition/erosion of sediment at each transect is calculated from the difference in longshore transport between the shore segments either side of it. The volumetric deposition/erosion each timestep is converted into an advance/retreat distance by dividing by the shoreface area, calculated as the distance between transects multiplied by the depth from the barrier crest to a fixed 'closure depth' specified in the input file (see the transect schematisation figure below).
+HāpuaMod includes a very simple 1-line shoreline model to simulate longshore transport and horizontal movement (advance/retreat) of the shoreline. At each morphological timestep the model calculates the angle of each shoreline segment between transects. Based on this angle the model refracts wave energy to the breakpoint and calculates longshore transport rate using the CERC formula (Coastal Engineering Research Center 1984, Komar 1971). The rate of deposition/erosion of sediment at each transect is calculated from the difference in longshore transport between the shore segments either side of it. The volumetric deposition/erosion each timestep is converted into an advance/retreat distance by dividing by the shoreface area, calculated as the distance between transects multiplied by the depth from the barrier crest to a fixed 'closure depth' specified in the input file (see the transect schematisation figure below).
 
 Full details of the 1-line shoreline model are given [here](1-line-shoreline-model)
 
@@ -28,7 +28,7 @@ The cross-shore morphology model is very simple and only considers overtopping/o
 Full details of the cross-shore transport model are given [here](Wave-overtopping-and-overwashing).
 
 ## Model coordinate system
-HapuaMod converts the shoreline, outlet channel and lagoon geometry from real world Eastings and Northings into a model coordinate system where:
+HāpuaMod converts the shoreline, outlet channel and lagoon geometry from real world Eastings and Northings into a model coordinate system where:
 * the X-axis is a straight line fitted to the initial shoreline position;
 * the origin is the point on this line closest to where the river enters the lagoon; 
 * the Y-axis is directed positive offshore.
@@ -42,7 +42,7 @@ HapuaMod converts the shoreline, outlet channel and lagoon geometry from real wo
 |*The same lagoon after conversion into the model coordinate system.*|
 
 ## Schematisation
-HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a set of shore normal transects. The transects extend in the model Y-direction and are evenly spaced in the model X-direction. The hapua mod transect schematisation has similarities to the barrier retreat model of Lorenzo-Trueba and Ashton (2014). At each transect the model tracks the:
+HāpuaMod tracks the position of the shoreline, outlet channel and lagoon using a set of shore normal transects. The transects extend in the model Y-direction and are evenly spaced in the model X-direction. The HāpuaMod transect schematisation has similarities to the barrier retreat model of Lorenzo-Trueba and Ashton (2014). At each transect the model tracks the:
 * Y-coordinate of the shoreline position.
 * Y-coordinates of the seaward and lagoonward edges of the outlet channel (null if there is no outlet channel at a given transect).
 * Y-coordinate of the seaward edge of the lagoon (i.e. the barrier backshore).
@@ -51,7 +51,7 @@ HapuaMod tracks the position of the shoreline, outlet channel and lagoon using a
 * Elevation of the outlet channel bed (if outlet channel present at transect).
 * Elevation of the lagoon bed.
 * Water level and velocity in the online parts of the lagoon and outlet channel
-The backshore cliff top elevation and closure depth for shoreline modelling are assumed constant in HapuaMod.
+The backshore cliff top elevation and closure depth for shoreline modelling are assumed constant in HāpuaMod.
 
 | [[images/TransectSchematisation.png]] |
 |:--:|
@@ -62,7 +62,7 @@ Aspects of the outlet channel and river which do not fit neatly onto the transec
 * Width and bed elevation of the ends of the outlet channel.
 * Bed elevation of each river cross-section upstream of the lagoon.
 
-Prior to conducting hydraulic calculations HapuaMod assembles a continuous channel from:
+Prior to conducting hydraulic calculations HāpuaMod assembles a continuous channel from:
 1. the river cross-sections
 2. lagoon cross-sections from the online part of the lagoon
 3. upstream end cross-section of the outlet channel
@@ -73,9 +73,9 @@ Prior to conducting hydraulic calculations HapuaMod assembles a continuous chann
 Each (rectangular) cross-section on the combined channel has properties: bed elevation, cross-section width, distance to next cross-section, water depth and cross-section mean velocity
 
 ## Timestepping
-The fluvial hydrodynamics change rapidly with tidal changes in sea level and require a short timestep (seconds). Morphological changes in the model (e.g. changes in bed/barrier level, shoreline/channel position etc) happen much more slowly (minutes to hours). To reduce simulation time, whilst allowing the hydrodynamics to be solved with a sufficiently short timestep, HapuaMod decouples the hydrodynamic and morphological timesteps, with morphological timesteps typically one to two orders of magnitude greater than hydrodynamic timesteps.
+The fluvial hydrodynamics change rapidly with tidal changes in sea level and require a short timestep (seconds). Morphological changes in the model (e.g. changes in bed/barrier level, shoreline/channel position etc) happen much more slowly (minutes to hours). To reduce simulation time, whilst allowing the hydrodynamics to be solved with a sufficiently short timestep, HāpuaMod decouples the hydrodynamic and morphological timesteps, with morphological timesteps typically one to two orders of magnitude greater than hydrodynamic timesteps.
 
-To further reduce simulation time HapuaMod uses an adaptive morphological timestep to accelerate periods where little morphological change occurs. The morphological timestep is adjusted, within user specified limits, to maximise the timestep whilst keeping the rate of adjustment of elevation and position everywhere in the model below a user specified threshold.
+To further reduce simulation time HāpuaMod uses an adaptive morphological timestep to accelerate periods where little morphological change occurs. The morphological timestep is adjusted, within user specified limits, to maximise the timestep whilst keeping the rate of adjustment of elevation and position everywhere in the model below a user specified threshold.
 
 Further explanation of how the adaptive timestep is calculated is given [here](Notes-on-logic-rules-in-mor.updateMorphology#adjust-adaptive-timestep).
 

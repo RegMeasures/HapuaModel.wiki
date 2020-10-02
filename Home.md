@@ -6,9 +6,6 @@ HapuaMod is a morphodynamic model of hāpua evolution. The model is driven by ti
 HapuaMod is being developed by Richard Measures, as part of PhD research funded by [NIWA](https://www.niwa.co.nz/)'s [Environmental Flows research program](https://www.niwa.co.nz/freshwater-and-estuaries/programme-overview/environmental-flows).
 
 ## Contents
-### Model download/setup
-1. Cloning the model from Github
-2. [Requirements (dependencies)](Requirements-(dependencies))
 
 ### How the model works
 1. [Overview](Overview)
@@ -20,10 +17,11 @@ HapuaMod is being developed by Richard Measures, as part of PhD research funded 
 7. [Limitations](Limitations)
 
 ### How to run HapuaMod
-1. [Model configuration](Model-configuration)
-2. [Running models](Running-models)
-3. Model outputs
-4. [Animating results](Animating-results)
+1. [Requirements (dependencies)](Requirements-(dependencies))
+2. [Model configuration](Model-configuration)
+3. [Running models](Running-models)
+4. Model outputs
+5. [Animating results](Animating-results)
 
 ### Model development
 1. [Introduction to using the HapuaMod GitHub repository](Introduction-to-using-the-HapuaMod-GitHub-repository)

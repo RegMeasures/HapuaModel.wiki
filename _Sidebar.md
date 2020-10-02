@@ -1,7 +1,4 @@
 ### [Wiki home](.)
-### Model download/setup
-* Cloning the model from Github
-* [Dependencies](Requirements-(dependencies))
 ### How the model works
 * [Overview](Overview)
 * [1D river model](1D-river-hydrodynamics-and-morphodynamics)
@@ -11,6 +8,7 @@
 * [Complexities of the outlet channel and lagoon](Complexities-of-the-outlet-channel-and-lagoon)
 * [Limitations](Limitations)
 ### How to run HapuaMod
+* [Dependencies](Requirements-(dependencies))
 * [Model configuration](Model-configuration)
 * [Running models](Running-models)
 * Model outputs

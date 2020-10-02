@@ -12,9 +12,9 @@ HapuaMod runs in **python 3.\*** utilising several python packages which must be
 * **`scipy`** - for solving the 1D hdrodynamics equations using linear algibra
 * **`ffmpeg`** - for saving animations as mp4 videos (optional but hapuamod.animate will not work without this)
 
-Of these packages `argparse`, `logging`, `math` and `os` are part of the [standard python library](https://docs.python.org/3/library/) so do not require installation. 
+Of these packages `argparse`, `logging`, `math` and `os` are part of the [standard python 3 library](https://docs.python.org/3/library/) so do not require installation. 
 
-One way to set up a python environment with all the required packages is to use anaconda, for example:
+One way to set up a python environment with all the required packages is to use [anaconda](https://www.anaconda.com/). An example commandline script to create a new anaconda environment with all the required packages to run HapuaMod is:
 ```
 conda create -n hapuamod python=3.* configobj netCDF4 matplotlib numpy pandas pyshp scipy ffmpeg
 ```

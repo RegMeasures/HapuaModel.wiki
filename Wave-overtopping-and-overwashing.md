@@ -40,12 +40,15 @@ HapuaMod tracks the horizontal position of the barrier as well as its crest heig
 
 | [[images/LorenzoTruebaAshton_OverwashPartitioning.png]] |
 |:--:|
-|*Lorenzo-Trueba and Ashton deficit volume approach to calculating overwashing/overtopping (Fig 4, Lorenzo-Trueba and Ashton 2014)*|
+|*Lorenzo-Trueba and Ashton deficit volume approach to calculating overwashing/overtopping (Fig 4, Lorenzo-Trueba and Ashton 2014).*|
 
 HapuaMod differs from the Lorenzo-Trueba and Ashton approach as the total overwashing/overtopping transport rate is set based on wave data (see the description of [sediment transport rates due to overtopping/overwashing](Wave-overtopping-and-overwashing#sediment-transport-rates-due-to-overtoppingoverwashing) above) and the barrier geometry is used purely for partitioning transport between the barrier top and backshore.
 
 In HapuaMod a simple linear relationship is defined for target barrier dimensions and cross-shore transport occurring at each transect during a given timestep is set as either overtopping or overwashing in order to move the barrier dimesions towards the target dimensions.
 
+| [[images/Cross-shoreTransportPartitioningFig.png]] |
+|:--:|
+|*Hapuamod approach to determining whether cross-shore transport is deposited onto the barrier top or backshore each timestep.*|
 
 ## Limitations
 The simplified approach to calculating cross-shore sediment transport in HapuaMod has several limitations including:
@@ -55,6 +58,8 @@ The simplified approach to calculating cross-shore sediment transport in HapuaMo
 
 ## References
 Bergillos R.J., Masselink G., Ortega-Sánchez M. (2017) Coupling cross-shore and longshore sediment transport to model storm response along a mixed sand-gravel coast under varying wave directions. Coast Eng 129(September):93–104. https://www.sciencedirect.com/science/article/pii/S0378383916303246
+
+Lorenzo-Trueba J., Ashton A.D. (2014) Rollover, drowning, and discontinuous retreat: Distinct modes of barrier response to sea-level rise arising from a simple morphodynamic model. J Geophys Res Earth Surf 119. https://doi.org/10.1002/2013JF002941
 
 Matias A., Williams J.J., Masselink G., Ferreira Ó. (2012) Overwash threshold for gravel barriers. Coast Eng 63:48–61. http://www.sciencedirect.com/science/article/pii/S0378383911001980
 

@@ -62,16 +62,6 @@ Aspects of the outlet channel and river which do not fit neatly onto the transec
 * Width and bed elevation of the ends of the outlet channel.
 * Bed elevation of each river cross-section upstream of the lagoon.
 
-Prior to conducting hydraulic calculations HāpuaMod assembles a continuous channel from:
-1. the river cross-sections
-2. lagoon cross-sections from the online part of the lagoon
-3. upstream end cross-section of the outlet channel
-4. online outlet channel cross-sections where the outlet channel crosses transect lines
-5. downstream end cross-section of the outlet channel
-6. dummy cross-section at the downstream boundary (see [1D river hydrodynamics and morphodynamics](1D-river-hydrodynamics-and-morphodynamics) for an explanation of the dummy section).
-
-Each (rectangular) cross-section on the combined channel has properties: bed elevation, cross-section width, distance to next cross-section, water depth and cross-section mean velocity
-
 ## Timestepping
 The fluvial hydrodynamics change rapidly with tidal changes in sea level and require a short timestep (seconds). Morphological changes in the model (e.g. changes in bed/barrier level, shoreline/channel position etc) happen much more slowly (minutes to hours). To reduce simulation time, whilst allowing the hydrodynamics to be solved with a sufficiently short timestep, HāpuaMod decouples the hydrodynamic and morphological timesteps, with morphological timesteps typically one to two orders of magnitude greater than hydrodynamic timesteps.
 

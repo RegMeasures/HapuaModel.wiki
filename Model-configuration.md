@@ -1,6 +1,6 @@
 Model inputs are specified in a main configuration (config) file, which may include links to additional data files for example shapefiles specifying positional input data in real world coordinate systems or CSV files of boundary condition timeseries data. Below the input parameters and options available in the configuration file are explained along with details of required additional data files.
 
-The model config file is a ASCII formatted text file with extension *.cnf. The file is broken into several sections, each of which contains several keyword identified inputs. Comments are optional and preceded by a `#`, blank lines can be included as desired. The order of sections and keywords is not important, but keywords must be in the correct section. Input values are either numeric or strings, depending on the keyword. If string inputs include spaces they must be encapsulated in quotes. For example:
+The model config file is a ASCII formatted text file with extension `.cnf`. The file is broken into several sections, each of which contains several keyword identified inputs. Comments are optional and preceded by a `#`, blank lines can be included as desired. The order of sections and keywords is not important, but keywords must be in the correct section. Input values are either numeric or strings, depending on the keyword. If string inputs include spaces they must be encapsulated in quotes. For example:
 ``` 
 [Section1Name]
 KeywordName = 7.3

@@ -24,6 +24,8 @@ Wave power per unit length of wave crest is assumed constant, but the wave angle
 
 ## Morphological updating
 
+## Shoreline erosion rate boundary condition
+The 1-line shoreline model includes an erosion rate boundary condition which is enforced at the edges of the domain (i.e. the ends of the modeled shoreline). The shoreline position in the transects at the edges of the domain is forced to retreat (or possibly advance) at a rate specified by the `ShorelineErosionRate` parameter (specified in the [`PhysicalParameters`](Model-configuration#physicalparameters) section of the model configuration file.
 
 ## References
 Coastal Engineering Research Center (1984) Shore protection manual. US Army Corps of Engineers, Vicksburg, Mississippi. https://doi.org/10.5962/bhl.title.47830

@@ -25,10 +25,12 @@ The morphological timestep, `MorDt`, is set within the range [`MorDtMin` to `Mor
 Using the calculated morphological timestep update the stored model morphology. At this stage no checking has been done though so the positions might have inconsistencies (e.g. cliff positioned to seaward of barrier backshore, or barrier backshore positioned to seaward of shoreface).
 
 ## Apply logic rules to detect and correct issues with morphology
-Note that in some cases the order these rules are applied in is important.
+Note that in some cases the order these rules are applied in is important. 
+
+For each logic rule described below the `INFO` message(s) which are written to the log file when the rule is triggered are listed below. 
 
 ### 1. Check if shoreline has eroded into cliff
-If shoreline has retreated behind cliffline then adjust both shoreline and cliff such that the beach width is no longer negative (it will equal zero). Adjustment ensures mass balance, retreating cliff, moving sediment onto shoreface, and advancing shoreface.
+If shoreline has retreated behind cliffline at any transect then adjust both the shoreline and cliff positions such that the beach width is no longer negative (it will equal zero). Adjustment ensures mass balance, retreating the cliff, moving sediment onto the shoreface, and advancing the shoreface.
 
 `INFO   : Shoreline/cliff collision - retreating cliff`
 

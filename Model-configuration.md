@@ -95,7 +95,7 @@ Some physical parameters relating to the model initial condition. Only required 
 | `WaveDataDepth` | Depth of output point for wave model data given in WaveConditions file [m] e.g. `WaveDataDepth = 10.0` |
 | `ClosureDepth` | Closure depth for single line shoreline model [m] e.g. `ClosureDepth = 5.0` |
 | `BeachSlope` | Beach shoreface slope for runup calculation [m/m] e.g. `BeachSlope = 0.13` |
-| `RiverSlope` | River bed slope upstream of lagoon [m/m] e.g. `RiverSlope = 0.003` |
+| `RiverSlope` | Initial condition river bed slope upstream of lagoon [m/m] e.g. `RiverSlope = 0.003` |
 | `GrainSize` | Median grain size for fluvial sediment transport (D50) [m] e.g. `GrainSize = 0.032` |
 | `CritShieldsStress` | Critical shields stress for initiation of bedload transport. See [wiki regarding bedload transport](1D-river-hydrodynamics-and-morphodynamics#bedload-transport) for more details (optional, default = 0.0495) e.g. `CritShieldsStress = 0.0495` |
 | `MPM_coef` | Coefficient for generalised Meyer-Peter-Muller style bedload transport formula. See [wiki regarding bedload transport](1D-river-hydrodynamics-and-morphodynamics#bedload-transport) for more details (optional, default = 3.97) e.g. `MPM_coef = 3.97` |

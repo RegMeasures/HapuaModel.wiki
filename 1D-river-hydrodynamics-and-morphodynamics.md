@@ -1,17 +1,37 @@
 ## Overview
-The 1D river hydrodynamics component of HapuaModel simulates fluvial flow and sediment transport from the river, through the lagoon, and out of the outlet channel. Hapua are non-estuarine and (generally) do not experience tidal flow reversals in the outlet channel. Hapua do however have tidally varying outflow due to the backwater effect of the tides causing water storage in the lagoon. In order to simulate this tidally varying outflow it is necessary to consider unsteady hydraulics.
+The 1D river hydrodynamics component of HāpuaMod simulates fluvial flow and sediment transport from the river, through the lagoon, and out of the outlet channel. Hāpua are non-estuarine and (generally) do not experience tidal flow reversals in the outlet channel. Hāpua do however have tidally varying outflow due to the backwater effect of the tides causing water storage in the lagoon. In order to simulate this tidally varying outflow it is necessary to consider unsteady hydraulics.
 
 ## Model framework
-The 1D model uses rectangular cross-sections to represent the lower part of the river, online part of the lagoon and outlet channel.
+The 1D model uses rectangular cross-sections to represent the lower part of the river, online part of the lagoon and outlet channel. After completing each morphological timestep and updating the model morphology, and prior to conducting the river hydrodynamics calculations, HāpuaMod assembles the cross-sections from the data stored in the shore normal transects (see [model overview](https://github.com/RegMeasures/HapuaModel/wiki/Overview#schematisation) for details of transects/model schematisation and timestepping). 
 
-Each cross-section has properties:
-* Bed elevation
-* Width
+From upstream to downstream the assembled cross-sections for the river hydrodynamics calculations consist of:
+1. the river cross-sections upstream of the lagoon
+2. lagoon cross-sections from transects in the online part of the lagoon
+3. upstream end cross-section of the outlet channel
+4. online outlet channel cross-sections where the outlet channel crosses transect lines
+5. downstream end cross-section of the outlet channel
+6. a dummy cross-section at the downstream boundary.
 
-Roughness, in the form of a Manning's 'n' coefficient, is set globally for the whole model.
+Each (rectangular) cross-section has properties:
+* Bed elevation, *z*
+* Cross-section width, *B* 
+* Distance to next cross-section, *&Delta;x*
+* Offline lagoon area, *L<sub>A</sub>*: The surface area of 'offline' water connected to each cross-section. This is used to represent the ends of the lagoon which do not have water flowing through them but store and release water as the lagoon water level changes.
+* Barrier length, *&Delta;x<sub>L</sub>*: The length of barrier connected to each cross-section through which barrier seepage can occur. This is zero for cross-sections upstream of the lagoon. In the lagoon this is generally equal to *&Delta;x*, except for cross-sections linking to offline parts of the lagoon which may have significantly larger *&Delta;x<sub>L</sub>* representing barrier length over the offline sections of lagoon.
 
 ## Hydrodynamics
-### Steady solution (for initial conditions)
+
+### Barrier seepage
+Seepage rate through the gravelly beach barrier is assumed to be proportional to the water level difference between the lagoon and the sea. This simple relationship was used in a water balance model of the Rakaia Hāpua and was found to calibrate well against repeated flow gaugings conducted over a tidal cycle in April 2012 (Appendix 1, Hicks 2012).
+
+*q<sub>s</sub>* = *P*(*h* + *z* - *&eta;*)
+
+Where:
+* *q<sub>s</sub>* = barrier seepage per unit length of barrier
+* *P* = barrier permeability coefficient
+* *h* =  cross-section water depth
+* *z* = cross-section bed level
+* *&eta;* = sea level
 
 ### Unsteady hydrodynamics
 The model solves the conservation form of the full 1D St-Venant equations.
@@ -69,6 +89,8 @@ In order to calculate erosion and deposition at each cross-section using the Exn
 To enable the calculation of erosion/deposition at the downstream cross-section an additional 'dummy' cross-section has been introduce at the downstream end of the model. This cross-section has the same width as the downstream end of the outlet channel and it's bed level is set to the minimum of either the bed level of the downstream end of the outlet channel, or a specified bed level '*MaxOutletElev*' (see input file specifications). This dummy cross-section is included in the hydraulics calculations.
 
 ## References
+Hicks D.M. (2012) Supplementary evidence at the request of the commissioners in the matter of an application to ammend the National Water Conservation (Rakaia River) Order 1988. (May):17.
+
 Meyer-Peter E., Müller R. (1948) Formulas for bed-load transport. In: Proceedings of the 2nd Meeting of the International Association for Hydraulic Structures Research.p 39–64.
 
 Wong M., Parker G. (2006) Reanalysis and Correction of Bed-Load Relation of Meyer-Peter and Müller Using Their Own Database. J Hydraul Eng 132(11):1159–1168.

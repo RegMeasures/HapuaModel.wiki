@@ -11,6 +11,10 @@ AnotherKeyword = StringInputWithNoSpaces
 # Another comment, for example describing where input data has been 
 # derived or what a keyword means
 AKeywordInSection2 = 'A long string input with spaces encapsulated in quotes'
+[[Sub-section1]]
+# This subsection is part of Section 2.
+AnotherKeyword = 42
+# This keywrod is under sub-section 1 in section 2.
 ```
 
 The various sections and keywords are listed below:

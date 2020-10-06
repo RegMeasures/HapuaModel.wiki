@@ -15,16 +15,17 @@ This wiki page describes the logic flow of the function [`mor.updateMorphology`]
 
 `BackBarHeight` = Height of barrier (the part of the barrier backing the shoreface) above the lagoon/outlet bed 
 
-## Calculate rates of movement due to river, LST and CST models
-Rates rather than absolute distances are calculated as we haven't finalised the morphological timestep yet. The rates calculated include cumulative effects of multiple forcings on the same variable - e.g. river sediment delivery to coast and LST, or river bank erosion in outlet and CST overwashing. At this stage there are no logic checks applied though.
+## Calculate total rates of movement due to combined river, LST and CST models
+Rates of movement are calculated rather than absolute adjustments are calculated as we haven't finalised the morphological timestep yet. The rates calculated include cumulative effects of multiple forcings on the same variable - e.g. river sediment delivery to coast and LST, or river bank erosion in outlet and CST overwashing. At this stage there are no logic checks applied (i.e. so some of the calculated movements may not be possible).
 
 ## Adjust adaptive timestep
-`MorDt` set within the range `MorDtMin` to `MorDtMax` by halving/doubling the timestep until the maximum morphological change within the timestep (due to basic forcings only) is in the range `MaxMorChange/2` to `MaxMorChange`.
+The morphological timestep, `MorDt`, is set within the range [`MorDtMin` to `MorDtMax`](Model-configuration#time) by halving/doubling the timestep until the maximum morphological change within the timestep (due to basic forcings only) is in the range [`MaxMorChange/2` to `MaxMorChange`](Model-configuration#numericalparameters).
 
 ## Update morphology due to river, LST and CST models
+Using the calculated morphological timestep update the stored model morphology. At this stage no checking has been done though so the positions might have inconsistencies (e.g. cliff positioned to seaward of barrier backshore, or barrier backshore positioned to seaward of shoreface).
 
-## Logic rules...!
-In some cases the order is important
+## Apply logic rules to detect and correct issues with morphology
+Note that in some cases the order these rules are applied in is important.
 
 ### 1. Check if shoreline has eroded into cliff
 If shoreline has retreated behind cliffline then adjust both shoreline and cliff such that the beach width is no longer negative (it will equal zero). Adjustment ensures mass balance, retreating cliff, moving sediment onto shoreface, and advancing shoreface.

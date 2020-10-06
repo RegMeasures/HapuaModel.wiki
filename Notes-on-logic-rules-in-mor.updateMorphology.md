@@ -1,4 +1,4 @@
-This wiki page describes the logic flow of the function `mor.updateMorphology` as it is quite complex and bug prone...
+This wiki page describes the logic flow of the function [`mor.updateMorphology`](../blob/master/hapuamod/mor.py) as it is quite complex. This function applies morphological updates to the model geometry (i.e. the position of all the different aspects of each model transect - see [schematisation](Overview#schematisation) for a description of how transects are schematised) based on the transport rates computed by the separate [river morphology](https://github.com/RegMeasures/HapuaModel/wiki/1D-river-hydrodynamics-and-morphodynamics), [long-shore transport (LST)](1-line-shoreline-model) and [cross-shore transport (CST)](Wave-overtopping-and-overwashing) components of HāpuaMod.
 
 ## Pre-calculate parameters which are used later on
 `OutletRbShoreIx` = location outlet channel intersects shoreline

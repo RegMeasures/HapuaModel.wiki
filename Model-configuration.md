@@ -119,7 +119,8 @@ Some physical parameters relating to the model initial condition. Only required 
 | `MinOutletWidth` | Threshold width for setting outlet channel to closed [m] e.g. `MinOutletWidth = 1.0` |
 | `OutletSedSpreadDist` | Assumed maximum alongshore distance for spreading gravel discharged from the river onto the shoreline (see [inter-model-connectivity](Inter-model-connectivity#delivery-of-river-gravel-onto-shoreline)). Note that while it is possible to specify any value greater than or equal to `AlongShoreDx` it is recommended that `OutletSedSpreadDist` should be an exact multiple of `AlongShoreDx` (otherwise this will introduce small mass-balance errors due to the way it is implemented) [m] e.g. `OutletSedSpreadDist = 100.0` |
 | `OutletBankEroFac` | Proportion of bank erosion occuring on outside bend of the downstream end of the outlet channel. `OutletBankEroFac = 0` means there is no preferential erosion of the outside bank (i.e. even split of erosion between banks), `OutletBankEroFac = 1` means all erosion occurs on outside bank, and `0 < OutletBankEroFac < 1` weights erosion towards outside bank. |
-| `BarrierPermeability` | Barrier permeability in m<sup>3</sup>/s, per m barrier length, per m head difference from lagoon to ocean [m/s] e.g. `BarrierPermeability = 0.001` i.e. 1m<sup>3</sup>/s per km of barrier if there is a 1m level difference between lagoon and sea.|
+| `BarrierPermeability` | Barrier permeability in m<sup>3</sup>/s, per m barrier length, per m head difference from lagoon to ocean [m/s] e.g. `BarrierPermeability = 0.001` i.e. 1m<sup>3</sup>/s per km of barrier if there is a 1m level difference between lagoon and sea. |
+| `ShorelineErosionRate` | Erosion rate of shoreline at edges of model domain [m/yr] (optional, default = 0.0) e.g. `ShorelineErosionRate = 0.5` i.e. 0.5m per year coastal erosion rate would be forced at the edges of the domain. |
 
 ## `[NumericalParameters]`
 

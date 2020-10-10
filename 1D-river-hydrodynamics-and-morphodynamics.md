@@ -36,9 +36,9 @@ Where:
 ### Unsteady hydrodynamics
 The model solves the conservation form of the full 1D St-Venant equations.
 
-![\frac{\partial A}{\partial t}+\frac{\partial \left ( V A \right )}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(&space;VA&space;\right&space;)}{\partial&space;x}=0)
+![\frac{\partial A}{\partial t}+\frac{\partial \left ( V A \right )}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left(VA\right)}{\partial&space;x}=0)
 
-![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}} + \underbrace{\frac{\partial }{\partial x}\left ( \Beta V^{2} A \right )}_{\text{b}} + \underbrace{g A\frac{\partial h}{\partial x}}_{\text{c}} - \underbrace{g A S_{0}}_{\text{d}} + \underbrace{g A S_f}_{\text{e}} = 0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&space;&plus;&space;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(&space;\BetaV^{2}A&space;\right&space;)}_{\text{b}}&space;&plus;&space;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}&space;-&space;\underbrace{gAS_{0}}_{\text{d}}&space;&plus;&space;\underbrace{gAS_f}_{\text{e}}&space;=&space;0)
+![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}} + \underbrace{\frac{\partial }{\partial x}\left ( V^{2}A \right )}_{\text{b}} + \underbrace{gA\frac{\partial h}{\partial x}}_{\text{c}} - \underbrace{gAS_{0}}_{\text{d}} + \underbrace{gAS_f}_{\text{e}} = 0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&plus;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(V^{2}A\right&space;)}_{\text{b}}&plus;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}-\underbrace{gAS_{0}}_{\text{d}}&plus;\underbrace{gAS_f}_{\text{e}}=0)
 
 Where:
 * *A* = cross=section area
@@ -48,8 +48,9 @@ Where:
 * *Q* = flow rate
 * *h* = water depth in cross-section
 * *&Beta;* = Boussinesq coefficient (momentum correction coefficient), accounting for the momentum effect of the non-uniform velocity distribution (i.e. the difference between the mean of the velocity squared, and the square of the mean velocity).
-* *S<sub>0</sub> = bed slope
-* *S<sub>f</sub> = friction slope
+* *g* = gravity
+* *S<sub>0</sub>* = bed slope
+* *S<sub>f</sub>* = friction slope
 
 The first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term. 
 
@@ -85,7 +86,6 @@ Where:
 * *S<sub>fg</sub>* = Friction slope due to grain roughness
 * *V* = cross-section averaged velocity
 * *n<sub>g</sub>* = Manning 'n' coefficient for grain roughness
-
     
 Friction slope is then used to calculate shear stress, *&tau;*, and dimensionless shear stress (or Shields stress), *&theta;*.
 
@@ -94,23 +94,27 @@ Friction slope is then used to calculate shear stress, *&tau;*, and dimensionles
 ![\theta = \frac{\tau}{\left (\rho_s - \rho  \right )gD}](https://latex.codecogs.com/gif.latex?\theta&space;=&space;\frac{\tau}{\left&space;(\rho_s&space;-&space;\rho&space;\right&space;)gD})
 
 Where:
-* *&
+* *&rho;* = water density
+* *D* = sediment grain size
 
 ### Bedload transport
 The model uses a generalised Meyer-Peter and Muller (1948) style bedload transport formula assuming a uniform, single size sediment. 
 
-Where:
-- *h* is water depth
-- *D* is the bed material grain size (assuming unisize sediment)
-- *&rho;* is water density
-- *&rho;<sub>s</sub>* = sediment density
-- *&theta;<sub>0</sub>* is the critical shields stress
-
-*Q<sub>s</sub>* = *q<sub>s</sub> B* / (1 - *&alpha;*))
+![Q_s = a B D \sqrt{\left (RhoS/Rho - 1  \right ) g D} \cdot \max \left (\theta - \theta_c, 0  \right )^b](https://latex.codecogs.com/gif.latex?Q_s=aBD\sqrt{\left(RhoS/Rho-1\right)gD}\cdot\max\left(\theta-\theta_c,0\right)^b)
 
 Where:
-- *B* = channel width
-- *&alpha;* = void ratio
+* *Q<sub>s</sub>* = volumetric bedload transport rate
+* *B* = channel width
+* *&rho;<sub>s</sub>* = sediment density
+* *&theta;<sub>0</sub>* = critical shields stress
+* *a* and *b* are a user definable coefficient (`MPM_coef`) and exponent (`MPM_exp`). The defaults for these parameters are 3.97 and 1.5 respectively, based on Wong and Parker (2006).
+
+The volumetric transport rate is adjusted to be in terms of bulk sediment volume, including voids:
+
+![Q_{s,bulk}=\frac{Q_s}{1-\alpha}](https://latex.codecogs.com/gif.latex?Q_{s,bulk}=\frac{Q_s}{1-\alpha})
+
+Where:
+- *&alpha;* = substrate void ratio
 
 Defaults for the coefficient (3.97), exponent (1.5) and critical dimensionless shear stress (0.0495) have been taken from Wong and Parker's reanalysis of the original Meyer-Peter and Muller data (Wong and Parker 2006).
 

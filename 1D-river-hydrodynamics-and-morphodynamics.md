@@ -38,7 +38,7 @@ The model solves the conservation form of the full 1D St-Venant equations.
 
 ![\frac{\partial A}{\partial t}+\frac{\partial \left ( V A \right )}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(&space;VA&space;\right&space;)}{\partial&space;x}=0)
 
-![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}} + \underbrace{\frac{\partial }{\partial x}\left ( V^{2}A \right )}_{\text{b}} + \underbrace{g A\frac{\partial h}{\partial x}}_{\text{c}} - \underbrace{g A S_{0}}_{\text{d}} + \underbrace{g A S_f}_{\text{e}} = 0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&space;&plus;&space;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(&space;V^{2}A&space;\right&space;)}_{\text{b}}&space;&plus;&space;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}&space;-&space;\underbrace{gAS_{0}}_{\text{d}}&space;&plus;&space;\underbrace{gAS_f}_{\text{e}}&space;=&space;0)
+![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}} + \underbrace{\frac{\partial }{\partial x}\left ( \Beta V^{2} A \right )}_{\text{b}} + \underbrace{g A\frac{\partial h}{\partial x}}_{\text{c}} - \underbrace{g A S_{0}}_{\text{d}} + \underbrace{g A S_f}_{\text{e}} = 0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&space;&plus;&space;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(&space;\BetaV^{2}A&space;\right&space;)}_{\text{b}}&space;&plus;&space;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}&space;-&space;\underbrace{gAS_{0}}_{\text{d}}&space;&plus;&space;\underbrace{gAS_f}_{\text{e}}&space;=&space;0)
 
 Where:
 * *A* = cross=section area
@@ -47,12 +47,15 @@ Where:
 * *x* = distance downstream
 * *Q* = flow rate
 * *h* = water depth in cross-section
+* *&Beta;* = Boussinesq coefficient (momentum correction coefficient), accounting for the momentum effect of the non-uniform velocity distribution (i.e. the difference between the mean of the velocity squared, and the square of the mean velocity).
 * *S<sub>0</sub> = bed slope
 * *S<sub>f</sub> = friction slope
 
-The first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term.
+The first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term. 
 
-The friction slope, *S<sub>f</sub>* is calculated using the Manning equation using a wide channel assumption:
+*&Beta;* is a user specified coefficient in the [`NumericalParameters` section of the model configuration file](Model-configuration#numericalparameters) with default value 1.05. By optionally setting *&Beta;* = 0 the convective acceleration term is relaxed, resulting in the diffusive wave approximation to the St Venant equations. This reduces accuracy but increases stability.
+
+The friction slope, *S<sub>f</sub>* is calculated using the Manning equation with a wide channel assumption:
 
 ![S_f=\frac{V^2n_t^2}{h^{\frac{4}{3}}}](https://latex.codecogs.com/gif.latex?S_f=\frac{V^2n_t^2}{h^{\frac{4}{3}}})
 

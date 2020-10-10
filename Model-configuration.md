@@ -127,7 +127,7 @@ Some physical parameters relating to the model initial condition. Only required 
 | Keyword | Description |
 | ------- | ----------- |
 | `AlongShoreDx` | Alongshore discretisation resolution (transect spacing) [m] e.g. `AlongShoreDx = 20` |
-| `Beta` | Momentum (Boussinesq) coefficient (generally in the range 1 to 1.05). Can be set to zero to ignore the convective acceleration term of the momentum equation if desired (for increased stability but reduced accuracy)! e.g. `Beta = 0` |
+| `Beta` | Momentum (Boussinesq) coefficient (generally in the range 1 to 1.05). Opgional, default = 1.05. Can be set to zero to ignore the convective acceleration term of the momentum equation if desired (for increased stability but reduced accuracy)! e.g. `Beta = 0` |
 | `Theta` | Temporal weighting factor for implicit Preissmann scheme (0.5 <= Theta <= 1). Optional, default = 0.7. |
 | `Psi` | Spatial weighting coefficient for bedload transport (0.5=central, 0-0.5=partial upwinding). Optional, default = 0.4. |
 | `ErrTol` | Error tolerance for implicit solution to unsteady river hydraulics [m and m/s]. Optional, default = 0.001. |

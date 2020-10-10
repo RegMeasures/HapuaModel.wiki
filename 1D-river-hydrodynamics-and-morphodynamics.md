@@ -36,15 +36,28 @@ Where:
 ### Unsteady hydrodynamics
 The model solves the conservation form of the full 1D St-Venant equations.
 
-![\frac{\partial A}{\partial t}+\frac{\partial \left ( vA \right )}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(&space;vA&space;\right&space;)}{\partial&space;x}=0)
+![\frac{\partial A}{\partial t}+\frac{\partial \left ( V A \right )}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(&space;VA&space;\right&space;)}{\partial&space;x}=0)
 
-![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}} + \underbrace{\frac{\partial }{\partial x}\left ( v^{2}A \right )}_{\text{b}} + \underbrace{gA\frac{\partial h}{\partial x}}_{\text{c}} - \underbrace{gAS_{0}}_{\text{d}} + \underbrace{gAS_f}_{\text{e}} = 0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&space;&plus;&space;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(&space;v^{2}A&space;\right&space;)}_{\text{b}}&space;&plus;&space;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}&space;-&space;\underbrace{gAS_{0}}_{\text{d}}&space;&plus;&space;\underbrace{gAS_f}_{\text{e}}&space;=&space;0)
+![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}} + \underbrace{\frac{\partial }{\partial x}\left ( V^{2}A \right )}_{\text{b}} + \underbrace{g A\frac{\partial h}{\partial x}}_{\text{c}} - \underbrace{g A S_{0}}_{\text{d}} + \underbrace{g A S_f}_{\text{e}} = 0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&space;&plus;&space;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(&space;V^{2}A&space;\right&space;)}_{\text{b}}&space;&plus;&space;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}&space;-&space;\underbrace{gAS_{0}}_{\text{d}}&space;&plus;&space;\underbrace{gAS_f}_{\text{e}}&space;=&space;0)
 
-Where the first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term.
+Where:
+* *A* = cross=section area
+* *t* = time
+* *V* = cross-section averaged velocity
+* *x* = distance downstream
+* *Q* = flow rate
+* *h* = water depth in cross-section
+* *S<sub>0</sub> = bed slope
+* *S<sub>f</sub> = friction slope
 
-*S<sub>f</sub>* is the friction slope, calculated from Manning roughness using a wide channel assumption:
+The first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term.
 
-![S_f=\frac{v^2n^2}{h^{\frac{4}{3}}}](https://latex.codecogs.com/gif.latex?S_f=\frac{v^2n^2}{h^{\frac{4}{3}}})
+The friction slope, *S<sub>f</sub>* is calculated using the Manning equation using a wide channel assumption:
+
+![S_f=\frac{V^2n_t^2}{h^{\frac{4}{3}}}](https://latex.codecogs.com/gif.latex?S_f=\frac{V^2n_t^2}{h^{\frac{4}{3}}})
+
+Where:
+* *n<sub>t</sub>* = total roughness
 
 ### Numerical solution
 The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < *&theta;* < 1.0. Typically, for a balance of stability and accuracy, 0.6 < *&theta;* < 0.8.
@@ -69,12 +82,16 @@ Where:
 * *S<sub>fg</sub>* = Friction slope due to grain roughness
 * *V* = cross-section averaged velocity
 * *n<sub>g</sub>* = Manning 'n' coefficient for grain roughness
-* *h* = water depth in cross-section
+
     
-Friction slope is then used to calculate shear stress, *&tau;*, and dimensionless shear stress (or Shields stress), *&Theta;*.
+Friction slope is then used to calculate shear stress, *&tau;*, and dimensionless shear stress (or Shields stress), *&theta;*.
 
 *&tau;* = *&rho; g h S<sub>fg</sub>*
+
 ![\theta = \frac{\tau}{\left (\rho_s - \rho  \right )gD}](https://latex.codecogs.com/gif.latex?\theta&space;=&space;\frac{\tau}{\left&space;(\rho_s&space;-&space;\rho&space;\right&space;)gD})
+
+Where:
+* *&
 
 ### Bedload transport
 The model uses a generalised Meyer-Peter and Muller (1948) style bedload transport formula assuming a uniform, single size sediment. 

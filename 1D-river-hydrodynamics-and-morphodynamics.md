@@ -58,6 +58,24 @@ The model uses an implicit Preissmann (4-point box) scheme to discretise the St-
 ![f=\frac{\theta \left (f_{i+1}^{k+1} + f_{i}^{k+1} \right )+\left ( 1-\theta \right )\left (f_{i+1}^{k} + f_{i}^{k} \right )}{2}](https://latex.codecogs.com/png.latex?\large&space;f=\frac{\theta&space;\left&space;(f_{i&plus;1}^{k&plus;1}&space;&plus;&space;f_{i}^{k&plus;1}&space;\right&space;)&plus;\left&space;(&space;1-\theta&space;\right&space;)\left&space;(f_{i&plus;1}^{k}&space;&plus;&space;f_{i}^{k}&space;\right&space;)}{2})
 
 ## Morphodynamics
+### Shear stress
+For the purposes of calculating bedload transport HāpuaMod partitions the total roughness used in the hydraulics calculation into grain roughness and form roughness. A separate manning roughness coefficient for grain roughness is specified in the [`PhysicalParameters` section of the configuration file](Model-configuration#physicalparameters) (`GrainRoughness`). Grain roughness should generally be less than total roughness (`RoughnessManning`), but this is not enforced.
+
+Shear stress for bedload transport is calculated at each cross-section using the friction slope:
+
+![S_{fg}=\frac{V^2n_g^2}{h^{\frac{4}{3}}}](https://latex.codecogs.com/gif.latex?S_{fg}=\frac{V^2n_g^2}{h^{\frac{4}{3}}})
+
+Where:
+* *S<sub>fg</sub>* = Friction slope due to grain roughness
+* *V* = cross-section averaged velocity
+* *n<sub>g</sub>* = Manning 'n' coefficient for grain roughness
+* *h* = water depth in cross-section
+    
+Friction slope is then used to calculate shear stress, *&tau;*, and dimensionless shear stress (or Shields stress), *&Theta;*.
+
+*&tau;* = *&rho; g h S<sub>fg</sub>*
+![\theta = \frac{\tau}{\left (\rho_s - \rho  \right )gD}](https://latex.codecogs.com/gif.latex?\theta&space;=&space;\frac{\tau}{\left&space;(\rho_s&space;-&space;\rho&space;\right&space;)gD})
+
 ### Bedload transport
 The model uses a generalised Meyer-Peter and Muller (1948) style bedload transport formula assuming a uniform, single size sediment. 
 

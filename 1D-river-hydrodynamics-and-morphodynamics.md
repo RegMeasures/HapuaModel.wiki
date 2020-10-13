@@ -63,6 +63,10 @@ The friction slope, *S<sub>f</sub>* is calculated using the Manning equation wit
 Where:
 * *n<sub>t</sub>* = total roughness
 
+Barrier seepage is included as an additional term in the continuity equation, i.e.
+
+![\frac{\partial A}{\partial t}+\frac{\partial \left (VA\right )}{\partial x}+q_s=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(VA\right&space;)}{\partial&space;x}&plus;q_s=0)
+
 ### Numerical solution
 The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < *&theta;* < 1.0. Typically, for a balance of stability and accuracy, 0.6 < *&theta;* < 0.8.
 

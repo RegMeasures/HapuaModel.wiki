@@ -26,7 +26,7 @@ The morphological timestep, `MorDt`, is set within the range [`MorDtMin` to `Mor
 ## Update morphology due to river, LST and CST models
 Using the calculated morphological timestep update the stored model morphology. At this stage no checking has been done though so the positions might have inconsistencies (e.g. cliff positioned to seaward of barrier backshore, or barrier backshore positioned to seaward of shoreface).
 
-## Apply logic rules to detect and correct issues with morphology
+## Apply logic rules to deal with interactions between different model elements
 Note that in some cases the order these rules are applied in is important. 
 
 For each logic rule described below the `INFO` message(s) which are written to the log file when the rule is triggered are listed below. 

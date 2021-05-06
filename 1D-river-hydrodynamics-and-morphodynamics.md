@@ -38,7 +38,7 @@ The model solves the conservation form of the full 1D St-Venant equations.
 
 ![\frac{\partial A}{\partial t}+\frac{\partial \left ( V A \right )}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left(VA\right)}{\partial&space;x}=0)
 
-![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}}+\underbrace{\frac{\partial }{\partial x}\left (V^{2}A\right )}_{\text{b}}+\underbrace{gA\frac{\partial h}{\partial x}}_{\text{c}}-\underbrace{gAS_{0}}_{\text{d}}+\underbrace{gAS_f}_{\text{e}}=0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&plus;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(V^{2}A\right&space;)}_{\text{b}}&plus;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}-\underbrace{gAS_{0}}_{\text{d}}&plus;\underbrace{gAS_f}_{\text{e}}=0)
+![\underbrace{\frac{\partial Q}{\partial t}}_{\text{a}}+\underbrace{\frac{\partial }{\partial x}\left (\beta V^{2}A\right )}_{\text{b}}+\underbrace{gA\frac{\partial h}{\partial x}}_{\text{c}}-\underbrace{gAS_{0}}_{\text{d}}+\underbrace{gAS_f}_{\text{e}}=0](https://latex.codecogs.com/gif.latex?\underbrace{\frac{\partial&space;Q}{\partial&space;t}}_{\text{a}}&plus;\underbrace{\frac{\partial&space;}{\partial&space;x}\left&space;(\beta&space;V^{2}A\right&space;)}_{\text{b}}&plus;\underbrace{gA\frac{\partial&space;h}{\partial&space;x}}_{\text{c}}-\underbrace{gAS_{0}}_{\text{d}}&plus;\underbrace{gAS_f}_{\text{e}}=0)
 
 Where:
 * *A* = cross=section area
@@ -47,14 +47,14 @@ Where:
 * *x* = distance downstream
 * *Q* = flow rate
 * *h* = water depth in cross-section
-* *&Beta;* = Boussinesq coefficient (momentum correction coefficient), accounting for the momentum effect of the non-uniform velocity distribution (i.e. the difference between the mean of the velocity squared, and the square of the mean velocity).
+* *&beta;* = Boussinesq coefficient (momentum correction coefficient), accounting for the momentum effect of the non-uniform velocity distribution (i.e. the difference between the mean of the velocity squared, and the square of the mean velocity).
 * *g* = gravity
 * *S<sub>0</sub>* = bed slope
 * *S<sub>f</sub>* = friction slope
 
 The first equation is the *Continuity equation* and the second is the *Momentum equation*. The five terms making up the second equation are referred to as (a) the local acceleration term, (b) the convective acceleration term, (c) the pressure term, (d) the gravity term and (e) the friction term. 
 
-*&Beta;* is a user specified coefficient in the [`NumericalParameters` section of the model configuration file](Model-configuration#numericalparameters) with default value 1.05. By optionally setting *&Beta;* = 0 the convective acceleration term is relaxed, resulting in the diffusive wave approximation to the St Venant equations. This reduces accuracy but increases stability.
+*&beta;* is a user specified coefficient in the [`NumericalParameters` section of the model configuration file](Model-configuration#numericalparameters) with default value 1.05. By optionally setting *&beta;* = 0 the convective acceleration term is relaxed, resulting in the diffusive wave approximation to the St Venant equations. This reduces accuracy but increases stability.
 
 The friction slope, *S<sub>f</sub>* is calculated using the Manning equation with a wide channel assumption:
 
@@ -65,13 +65,19 @@ Where:
 
 Barrier seepage is included as an additional term in the continuity equation, i.e.
 
-![\frac{\partial A}{\partial t}+\frac{\partial \left (VA\right )}{\partial x}+q_s\frac{\partial x_L}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(VA\right&space;)}{\partial&space;x}&plus;q_s\frac{\partial&space;x_L}{\partial&space;x}=0)
+![\frac{\partial A}{\partial t}+\frac{\partial \left (VA\right )}{\partial x}+q_s\frac{\Delta x_L}{\Delta x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;A}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(VA\right&space;)}{\partial&space;x}&plus;q_s\frac{\Delta&space;x_L}{\Delta&space;x}=0)
 
-Note that barrier seepage must be scaled by ![\frac{\partial x_L}{\partial x](https://latex.codecogs.com/gif.latex?\frac{\partial&space;x_L}{\partial&space;x}) to account for the length of barrier connected to each cross-section.
+Note that barrier seepage must be scaled by ![\frac{\Delta x_L}{\Delta x](https://latex.codecogs.com/gif.latex?\frac{\Delta&space;x_L}{\Delta&space;x}) to account for the length of barrier connected to each cross-section.
 
 We also include offline lagoon storage by tweaking the first term of the continuity equation to account for water stored in offline/disconnected parts of the lagoon:
 
-![\frac{\partial \left (hB_e\right )}{\partial t}+\frac{\partial \left (VA\right )}{\partial x}+q_s\frac{\partial x_L}{\partial x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;\left&space;(hB_e\right&space;)}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(VA\right&space;)}{\partial&space;x}&plus;q_s\frac{\partial&space;x_L}{\partial&space;x}=0)
+![\frac{\partial \left (hB_e\right )}{\partial t}+\frac{\partial \left (VA\right )}{\partial x}+q_s\frac{\Delta x_L}{\Delta x}=0](https://latex.codecogs.com/gif.latex?\frac{\partial&space;\left&space;(hB_e\right&space;)}{\partial&space;t}&plus;\frac{\partial&space;\left&space;(VA\right&space;)}{\partial&space;x}&plus;q_s\frac{\Delta&space;x_L}{\Delta&space;x}=0)
+
+Where:
+
+* *B<sub>e</sub>* = Effective width for water storage, i.e.
+
+![B_e = B + L_A/\Delta x](https://latex.codecogs.com/gif.image?\dpi{110}&space;B_e&space;=&space;B&space;&plus;&space;L_A/\Delta&space;x)
 
 ### Numerical solution
 The model uses an implicit Preissmann (4-point box) scheme to discretise the St-Venant equations. Each variable, and its derivatives with respect to time and space are defined as a weighted average of its discretised values time and space. If we use the subscript i to denote cross-section number (i.e. spatial discretisation) and superscript k to denote timestep number (temporal discretisation) then the value of function f at cross-section i and timestep k is: ![f_{i}^{k}](https://latex.codecogs.com/png.latex?\large&space;f_{i}^{k}). A spatial weighting factor, &theta; is introduced to aid model stability where 0.5 < *&theta;* < 1.0. Typically, for a balance of stability and accuracy, 0.6 < *&theta;* < 0.8.
